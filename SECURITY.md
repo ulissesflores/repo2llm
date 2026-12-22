@@ -5,7 +5,7 @@ This repository is a zero-dependency command-line tool that prints a codebase as
 ## What counts as a security issue here
 
 - Code in `src/` and `tests/` that executes untrusted input, writes outside the paths it documents, or overwrites a frozen file.
-- A vulnerable dependency (see the requirements files) that matters for running the code.
+- A vulnerable tool in the CI or in the development setup (`.github/workflows/`, `pyproject.toml`); the tool itself has no runtime dependency.
 - Personal or secret data that was published by mistake.
 
 Scientific or editorial disagreements (a wrong assumption, a mis-stated result) are not security issues; open a public
