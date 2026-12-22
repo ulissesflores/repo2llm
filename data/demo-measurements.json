@@ -1,0 +1,42 @@
+{
+  "defaults": {
+    "ignored_directory_names": 18,
+    "ignored_extensions": 26,
+    "ignored_file_names": 7,
+    "truncate_lines": 10,
+    "truncated_extensions": 5
+  },
+  "demo": {
+    "bytes_of_included_files": 987,
+    "bytes_on_disk": 5551,
+    "files_in_output": 5,
+    "files_on_disk": 9,
+    "files_skipped": 4,
+    "output_bytes": 1915,
+    "output_lines": 75,
+    "truncated_file": "data/events.csv",
+    "truncated_lines_kept": 10,
+    "truncated_lines_on_disk": 30,
+    "truncation_note_lines": 10
+  },
+  "dependencies": {
+    "imports": [
+      "argparse",
+      "os",
+      "pathlib",
+      "sys"
+    ],
+    "third_party": []
+  },
+  "ignore_rules": {
+    "extension_rule_skips_pem": true,
+    "glob_in_name_rule_does_not_match": true,
+    "llmignore_file_itself_is_printed": true,
+    "pem_file_is_printed_by_default": true,
+    "short_file_gets_truncation_notice": true,
+    "symlink_to_outside_file_is_followed": true,
+    "two_dot_extension_rule_does_not_match": true,
+    "uppercase_extension_rule_does_not_match": true
+  },
+  "tests": 25
+}
