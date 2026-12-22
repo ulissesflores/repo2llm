@@ -24,6 +24,7 @@ Um relato de bug com o comando que você executou, o que esperava e o que aconte
 1. **Mantenha a ferramenta sem dependências externas.** Uma mudança que acrescente uma dependência de execução não é aceita.
 2. **Versões publicadas não são editadas.** As tags `v0.1.0` a `v0.1.8` e a versão arquivada são fixas; uma correção vai em uma nova versão.
 3. **Sem dados privados.** Sem caminhos pessoais, tokens ou endereços de e-mail privados.
+4. **Teste o que você acrescenta.** Funcionalidade nova (uma opção de linha de comando, um padrão de exclusão, um tipo de arquivo) vem com um teste em `tests/`, adicionado no mesmo pull request; o CI roda a suíte em todo pull request.
 
 ## Pull requests
 

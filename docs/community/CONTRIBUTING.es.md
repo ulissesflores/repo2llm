@@ -24,6 +24,7 @@ Un reporte de bug con el comando que ejecutaste, lo que esperabas y lo que pasó
 1. **Mantenla sin dependencias.** Un cambio que añada una dependencia de ejecución no se acepta.
 2. **Las versiones publicadas no se editan.** Las tags `v0.1.0` a `v0.1.8` y la versión archivada son fijas; una corrección va en una nueva versión.
 3. **Sin datos privados.** Sin rutas personales, tokens ni direcciones de correo privadas.
+4. **Prueba lo que añades.** Una funcionalidad nueva (una opción de línea de comandos, un patrón de exclusión, un tipo de archivo) llega con una prueba en `tests/`, añadida en el mismo pull request; el CI ejecuta la suite en cada pull request.
 
 ## Pull requests
 

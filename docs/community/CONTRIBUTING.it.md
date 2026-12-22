@@ -26,6 +26,7 @@ male; un errore nella documentazione. Una nuova funzionalità: apri prima una is
 1. **Mantienilo senza dipendenze.** Una modifica che aggiunge una dipendenza di runtime non viene accettata.
 2. **Le versioni pubblicate non si modificano.** I tag da `v0.1.0` a `v0.1.8` e la versione archiviata sono fissi; una correzione va in una nuova versione.
 3. **Nessun dato privato.** Niente percorsi personali, token o indirizzi e-mail privati.
+4. **Testa ciò che aggiungi.** Una funzionalità nuova (un'opzione da riga di comando, un pattern di esclusione, un tipo di file) arriva con un test in `tests/`, aggiunto nella stessa pull request; la CI esegue la suite a ogni pull request.
 
 ## Pull request
 

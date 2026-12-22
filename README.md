@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/status-stable-green" alt="Status">
 </p>
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18565/badge)](https://www.bestpractices.dev/projects/18565)
+
 `repo2llm` scans a project directory, prints a readable ASCII tree, and then emits a single concatenated text output of file contents. The result is designed for copy/paste into ChatGPT, Claude, Gemini, or any other LLM workflow where you need a fast, deterministic snapshot of a repository.
 
 ## At a glance

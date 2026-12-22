@@ -21,6 +21,7 @@ wrongly; a documentation error. A new feature: open an issue first, so that the 
 1. **Keep it dependency-free.** A change that adds a runtime dependency is not accepted.
 2. **Published versions are not edited.** The tags `v0.1.0` to `v0.1.8` and the archived version are fixed; a correction goes in a new version.
 3. **No private data.** No personal paths, tokens or private e-mail addresses.
+4. **Test what you add.** New functionality (a command-line option, an ignore pattern, a file type) comes with a test in `tests/`, added in the same pull request; the CI runs the suite on every pull request.
 
 ## Pull requests
 
