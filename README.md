@@ -9,7 +9,7 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343438-0f766e)](https://doi.org/10.5281/zenodo.18343438)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343437-0f766e)](https://doi.org/10.5281/zenodo.18343437)
 ![code: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-0f766e)
@@ -235,14 +235,14 @@ docs/community/                  contributing and conduct texts in four more lan
   author       = {Flores, Carlos Ulisses},
   title        = {repo2llm},
   year         = {2026},
-  version      = {v0.1.1},
+  version      = {0.1.8},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.18343438},
-  url          = {https://doi.org/10.5281/zenodo.18343438}
+  doi          = {10.5281/zenodo.18343437},
+  url          = {https://doi.org/10.5281/zenodo.18343437}
 }
 ```
 
-The DOI above is the Zenodo record of the release `v0.1.1`, which is titled "LLM Contextizer", the earlier name of this project. On 2026-12-22 the concept DOI `10.5281/zenodo.18343437` listed two records labelled `v0.1.1`: `10.5281/zenodo.18343438`, cited here and in `CITATION.cff`, and the newer `10.5281/zenodo.18343563` ([list of records](data/zenodo-records-2026-12-22.json)). The files [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json) name the repository version, 0.1.8.
+The DOI above is the concept DOI of repo2llm: it always resolves to the latest Zenodo record. The Zenodo records themselves are both labelled `v0.1.1` and titled "LLM Contextizer", the earlier name of this project (`10.5281/zenodo.18343438` and the newer `10.5281/zenodo.18343563`, [list of records](data/zenodo-records-2026-12-22.json), read on 2026-12-22); no record carries the version of the repository, 0.1.8, which is the version named in [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
 
 ## References
 

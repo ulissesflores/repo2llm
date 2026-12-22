@@ -73,6 +73,8 @@ def test_redirected_output_file_is_not_included_in_itself(tmp_path):
             assert run(tmp_path, stdout=fh).returncode == 0
         sizes.append(target.stat().st_size)
     assert sizes[0] == sizes[1]
+    # ADR 0002: the redirected file is excluded from tree and contents, not only kept from growing.
+    assert "context.txt" not in target.read_text(encoding="utf-8")
     assert "PROJECT STRUCTURE:" not in "".join(
         line for line in target.read_text(encoding="utf-8").split("PROJECT FILE CONTENTS:")[1:]
     )

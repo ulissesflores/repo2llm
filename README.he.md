@@ -9,7 +9,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · **עברית**
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343438-0f766e)](https://doi.org/10.5281/zenodo.18343438)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343437-0f766e)](https://doi.org/10.5281/zenodo.18343437)
 ![קוד: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![תלויות: ‎0](https://img.shields.io/badge/dependencies-0-0f766e)
@@ -279,16 +279,16 @@ docs/community/                  contributing and conduct texts in four more lan
   author       = {Flores, Carlos Ulisses},
   title        = {repo2llm},
   year         = {2026},
-  version      = {v0.1.1},
+  version      = {0.1.8},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.18343438},
-  url          = {https://doi.org/10.5281/zenodo.18343438}
+  doi          = {10.5281/zenodo.18343437},
+  url          = {https://doi.org/10.5281/zenodo.18343437}
 }
 ```
 
 <div dir="rtl">
 
-ה-DOI שלמעלה הוא רשומת Zenodo של הגרסה `v0.1.1`, שכותרתה "LLM Contextizer", השם הקודם של הפרויקט. ב-2026-12-22 ה-DOI של המושג `10.5281/zenodo.18343437` רשם שתי רשומות שתויגו `v0.1.1`: `10.5281/zenodo.18343438`, המצוטטת כאן וב-`CITATION.cff`, והחדשה יותר `10.5281/zenodo.18343563` ([רשימת הרשומות](data/zenodo-records-2026-12-22.json)). הקבצים [`CITATION.cff`](CITATION.cff) ו-[`codemeta.json`](codemeta.json) נוקבים בגרסת המאגר, 0.1.8.
+ה-DOI שלמעלה הוא DOI המושג של repo2llm: הוא תמיד מוביל לרשומת Zenodo האחרונה. שתי רשומות Zenodo מסומנות `v0.1.1` וכותרתן "LLM Contextizer", השם הקודם של הפרויקט (`10.5281/zenodo.18343438` והחדשה `10.5281/zenodo.18343563`, [רשימת הרשומות](data/zenodo-records-2026-12-22.json), נקראה ב-2026-12-22); אף רשומה אינה נושאת את גרסת המאגר, 0.1.8, שבה מציינים [`CITATION.cff`](CITATION.cff) ו-[`codemeta.json`](codemeta.json).
 
 ## מקורות
 

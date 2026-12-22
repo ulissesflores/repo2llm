@@ -9,7 +9,7 @@
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343438-0f766e)](https://doi.org/10.5281/zenodo.18343438)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343437-0f766e)](https://doi.org/10.5281/zenodo.18343437)
 ![código: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![dependências: 0](https://img.shields.io/badge/dependencies-0-0f766e)
@@ -235,14 +235,14 @@ docs/community/                  textos de contribuição e de conduta em mais q
   author       = {Flores, Carlos Ulisses},
   title        = {repo2llm},
   year         = {2026},
-  version      = {v0.1.1},
+  version      = {0.1.8},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.18343438},
-  url          = {https://doi.org/10.5281/zenodo.18343438}
+  doi          = {10.5281/zenodo.18343437},
+  url          = {https://doi.org/10.5281/zenodo.18343437}
 }
 ```
 
-O DOI acima é o registro do Zenodo da versão `v0.1.1`, que tem o título "LLM Contextizer", o nome anterior deste projeto. Em 2026-12-22 o DOI de conceito `10.5281/zenodo.18343437` listava dois registros rotulados `v0.1.1`: `10.5281/zenodo.18343438`, citado aqui e no `CITATION.cff`, e o mais novo, `10.5281/zenodo.18343563` ([lista de registros](data/zenodo-records-2026-12-22.json)). Os arquivos [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json) indicam a versão do repositório, 0.1.8.
+O DOI acima é o DOI de conceito do repo2llm: sempre resolve para o registro mais recente do Zenodo. Os registros do Zenodo estão ambos rotulados `v0.1.1` e intitulados "LLM Contextizer", o nome anterior deste projeto (`10.5281/zenodo.18343438` e o mais novo `10.5281/zenodo.18343563`, [lista de registros](data/zenodo-records-2026-12-22.json), lida em 2026-12-22); nenhum registro traz a versão do repositório, 0.1.8, que é a nomeada por [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json).
 
 ## Referências
 

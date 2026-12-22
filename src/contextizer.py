@@ -88,7 +88,12 @@ class ContextGenerator:
     a consolidated text representation.
     """
 
-    def __init__(self, root_dir: Path, output_path: Path | None = None):
+    def __init__(
+        self,
+        root_dir: Path,
+        output_path: Path | None = None,
+        output_id: tuple[int, int] | None = None,
+    ):
         """
         Initialize the generator with a root directory.
 
@@ -97,6 +102,9 @@ class ContextGenerator:
             output_path (Path, optional): Absolute path to the output file when stdout is redirected.
                 When provided and the file is within the scanned root, it will be excluded to prevent
                 self-inclusion and unbounded growth.
+            output_id (tuple, optional): ``(st_dev, st_ino)`` of the file that stdout is redirected to.
+                A file with this identity is excluded wherever it is found, which works even when the
+                operating system gives no path for stdout.
         """
         self.root: Path = root_dir.resolve()
         self.ignore_dirs: set[str] = DEFAULT_IGNORE_DIRS.copy()
@@ -106,6 +114,7 @@ class ContextGenerator:
         # When output is redirected to a file inside the scanned root, exclude it to prevent
         # self-inclusion (e.g., `... > relatorio.txt`) and exponential growth across runs.
         self.output_path: Path | None = output_path.resolve() if output_path else None
+        self.output_id = output_id
 
         self._load_config()
 
@@ -152,6 +161,14 @@ class ContextGenerator:
 
         # Safety: if stdout is redirected to a file that lives inside the target root, do not
         # include that file in the scan/output (prevents self-inclusion).
+        if self.output_id:
+            try:
+                st = path.stat()
+            except OSError:
+                return True
+            if (st.st_dev, st.st_ino) == self.output_id:
+                return True
+
         if self.output_path:
             try:
                 resolved = path.resolve()
@@ -310,14 +327,20 @@ def main() -> None:
 
     # If stdout is redirected (e.g., `> relatorio.txt`), attempt to detect the target file so we can
     # exclude it from the scan. This prevents the output file from being included in itself.
+    output_id: tuple[int, int] | None = None
     if not sys.stdout.isatty():
+        try:
+            st = os.fstat(sys.stdout.fileno())
+            output_id = (st.st_dev, st.st_ino)
+        except (OSError, ValueError):
+            output_id = None
         try:
             # `sys.stdout.name` is typically the path when redirected to a file.
             output_path = Path(os.path.realpath(getattr(sys.stdout, "name", "")))
         except Exception:
             output_path = None
 
-    generator = ContextGenerator(target_path, output_path=output_path)
+    generator = ContextGenerator(target_path, output_path=output_path, output_id=output_id)
 
     print("PROJECT STRUCTURE:")
     print("==================")
