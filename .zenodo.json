@@ -8,7 +8,7 @@
       "orcid": "0000-0002-6034-7765"
     }
   ],
-  "version": "v0.1.1",
+  "version": "0.1.8",
   "keywords": [
     "LLM tooling",
     "Context window",
@@ -19,5 +19,5 @@
   "license": "Apache-2.0",
   "upload_type": "software",
   "access_right": "open",
-  "notes": "Zenodo DOI will be minted for an immutable GitHub release tag (e.g., v0.1.1)."
+  "notes": "Zenodo DOI will be minted for an immutable GitHub release tag (e.g., v0.1.9)."
 }

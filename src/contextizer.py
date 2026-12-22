@@ -10,46 +10,85 @@ Author: Ulisses Flores
 License: Apache-2.0
 """
 
+import argparse
 import os
 import sys
-import argparse
 from pathlib import Path
-from typing import Set, Optional, Union
 
 # --- Constants & Defaults ---
 
-DEFAULT_IGNORE_DIRS: Set[str] = {
-    '.git', 'node_modules', '__pycache__', 'venv', '.venv', 'env', 
-    '.idea', '.vscode', 'runs', 'dist', 'build', 'coverage', 
-    '.pytest_cache', '.mypy_cache', 'tmp', 'temp', 'obj', 'bin'
+DEFAULT_IGNORE_DIRS: set[str] = {
+    ".git",
+    "node_modules",
+    "__pycache__",
+    "venv",
+    ".venv",
+    "env",
+    ".idea",
+    ".vscode",
+    "runs",
+    "dist",
+    "build",
+    "coverage",
+    ".pytest_cache",
+    ".mypy_cache",
+    "tmp",
+    "temp",
+    "obj",
+    "bin",
 }
 
-DEFAULT_IGNORE_FILES: Set[str] = {
-    '.DS_Store', 'Thumbs.db', 'package-lock.json', 'yarn.lock', 
-    'pnpm-lock.yaml', 'poetry.lock', 'Gemfile.lock'
+DEFAULT_IGNORE_FILES: set[str] = {
+    ".DS_Store",
+    "Thumbs.db",
+    "package-lock.json",
+    "yarn.lock",
+    "pnpm-lock.yaml",
+    "poetry.lock",
+    "Gemfile.lock",
 }
 
-DEFAULT_IGNORE_EXT: Set[str] = {
-    '.png', '.jpg', '.jpeg', '.gif', '.svg', '.ico', '.webp', 
-    '.exe', '.bin', '.dll', '.so', '.dylib', '.class', '.jar',
-    '.zip', '.tar', '.gz', '.pdf', '.pyc', '.pyo', 
-    '.woff', '.woff2', '.ttf', '.eot', '.mp4', '.mp3'
+DEFAULT_IGNORE_EXT: set[str] = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".svg",
+    ".ico",
+    ".webp",
+    ".exe",
+    ".bin",
+    ".dll",
+    ".so",
+    ".dylib",
+    ".class",
+    ".jar",
+    ".zip",
+    ".tar",
+    ".gz",
+    ".pdf",
+    ".pyc",
+    ".pyo",
+    ".woff",
+    ".woff2",
+    ".ttf",
+    ".eot",
+    ".mp4",
+    ".mp3",
 }
 
-TRUNCATE_EXT: Set[str] = {
-    '.csv', '.log', '.tsv', '.jsonl', '.sql'
-}
+TRUNCATE_EXT: set[str] = {".csv", ".log", ".tsv", ".jsonl", ".sql"}
 
 MAX_TRUNCATE_LINES: int = 10
 
 
 class ContextGenerator:
     """
-    Handles the traversal and processing of project files to generate 
+    Handles the traversal and processing of project files to generate
     a consolidated text representation.
     """
 
-    def __init__(self, root_dir: Path, output_path: Optional[Path] = None):
+    def __init__(self, root_dir: Path, output_path: Path | None = None):
         """
         Initialize the generator with a root directory.
 
@@ -60,39 +99,39 @@ class ContextGenerator:
                 self-inclusion and unbounded growth.
         """
         self.root: Path = root_dir.resolve()
-        self.ignore_dirs: Set[str] = DEFAULT_IGNORE_DIRS.copy()
-        self.ignore_files: Set[str] = DEFAULT_IGNORE_FILES.copy()
-        self.ignore_ext: Set[str] = DEFAULT_IGNORE_EXT.copy()
-        
+        self.ignore_dirs: set[str] = DEFAULT_IGNORE_DIRS.copy()
+        self.ignore_files: set[str] = DEFAULT_IGNORE_FILES.copy()
+        self.ignore_ext: set[str] = DEFAULT_IGNORE_EXT.copy()
+
         # When output is redirected to a file inside the scanned root, exclude it to prevent
         # self-inclusion (e.g., `... > relatorio.txt`) and exponential growth across runs.
-        self.output_path: Optional[Path] = output_path.resolve() if output_path else None
+        self.output_path: Path | None = output_path.resolve() if output_path else None
 
         self._load_config()
 
     def _load_config(self) -> None:
         """
         Loads configuration from a .llmignore file in the project root, if it exists.
-        
+
         The .llmignore format supports:
         - `name/` to ignore directories.
         - `*.ext` to ignore extensions.
         - `filename` to ignore specific files.
         """
-        config_path = self.root / '.llmignore'
+        config_path = self.root / ".llmignore"
         if not config_path.exists():
             return
 
         try:
-            with open(config_path, 'r', encoding='utf-8') as f:
+            with open(config_path, "r", encoding="utf-8") as f:
                 for line in f:
                     line = line.strip()
-                    if not line or line.startswith('#'):
+                    if not line or line.startswith("#"):
                         continue
-                    
-                    if line.endswith('/'):
+
+                    if line.endswith("/"):
                         self.ignore_dirs.add(line[:-1])
-                    elif line.startswith('*.'):
+                    elif line.startswith("*."):
                         self.ignore_ext.add(line[1:])
                     else:
                         self.ignore_files.add(line)
@@ -141,25 +180,25 @@ class ContextGenerator:
             # Check for exact directory match or hidden directories (excluding .git/ intentionally if needed)
             if name in self.ignore_dirs:
                 return True
-            if name.startswith('.') and name != '.git': # git is handled in ignore_dirs usually
+            if name.startswith(".") and name != ".git":  # git is handled in ignore_dirs usually
                 return True
             return False
-        
+
         if path.is_file():
             # Never ignore the config file itself if it appears in the list
-            if name in {'.llmignore', '.llmignore.example'}:
+            if name in {".llmignore", ".llmignore.example"}:
                 return False
-                
+
             if name in self.ignore_files:
                 return True
-            if name.startswith('.'):
+            if name.startswith("."):
                 return True
             if path.suffix.lower() in self.ignore_ext:
                 return True
-            
+
         return False
 
-    def generate_tree(self, directory: Optional[Path] = None, prefix: str = "") -> None:
+    def generate_tree(self, directory: Path | None = None, prefix: str = "") -> None:
         """
         Prints the directory tree structure visually to stdout.
 
@@ -168,13 +207,10 @@ class ContextGenerator:
             prefix (str): The prefix string for the current line (recursion indentation).
         """
         target_dir = directory or self.root
-        
+
         try:
             # Sort directories first, then files, case-insensitive
-            children = sorted(
-                target_dir.iterdir(), 
-                key=lambda x: (not x.is_dir(), x.name.lower())
-            )
+            children = sorted(target_dir.iterdir(), key=lambda x: (not x.is_dir(), x.name.lower()))
         except PermissionError:
             print(f"{prefix}[ACCESS DENIED]")
             return
@@ -184,7 +220,7 @@ class ContextGenerator:
         count = len(filtered_children)
 
         for i, path in enumerate(filtered_children):
-            is_last = (i == count - 1)
+            is_last = i == count - 1
             connector = "└── " if is_last else "├── "
             print(f"{prefix}{connector}{path.name}")
 
@@ -199,14 +235,14 @@ class ContextGenerator:
         """
         for root, dirs, files in os.walk(self.root):
             root_path = Path(root)
-            
+
             # Prune directories in-place to prevent walking into ignored folders
             dirs[:] = [d for d in dirs if not self.should_ignore(root_path / d)]
-            dirs.sort() # Ensure deterministic order
+            dirs.sort()  # Ensure deterministic order
 
             for file_name in sorted(files):
                 file_path = root_path / file_name
-                
+
                 if self.should_ignore(file_path):
                     continue
 
@@ -227,7 +263,7 @@ class ContextGenerator:
         print(f"{header_bar}\n")
 
         try:
-            with open(file_path, 'r', encoding='utf-8', errors='replace') as f:
+            with open(file_path, "r", encoding="utf-8", errors="replace") as f:
                 # Handle truncation for large data/log files
                 if file_path.suffix.lower() in TRUNCATE_EXT:
                     print(f"[NOTE: File truncated to first {MAX_TRUNCATE_LINES} lines]\n")
@@ -235,16 +271,16 @@ class ContextGenerator:
                         line = f.readline()
                         if not line:
                             break
-                        print(line, end='')
+                        print(line, end="")
                     print("\n... [REMAINING CONTENT HIDDEN] ...")
                 else:
                     # Check for binary content via simple heuristic
                     content = f.read()
-                    if '\0' in content:
+                    if "\0" in content:
                         print("[BINARY CONTENT DETECTED - SKIPPED]")
                     else:
                         print(content)
-                        
+
         except Exception as e:
             print(f"[ERROR READING FILE: {e}]")
 
@@ -257,12 +293,12 @@ def main() -> None:
         description="Generate a text snapshot of a project for LLM context."
     )
     parser.add_argument(
-        "path", 
-        nargs="?", 
-        default=".", 
-        help="Path to the target project directory (default: current dir)"
+        "path",
+        nargs="?",
+        default=".",
+        help="Path to the target project directory (default: current dir)",
     )
-    
+
     args = parser.parse_args()
     target_path = Path(args.path).resolve()
 
@@ -270,14 +306,14 @@ def main() -> None:
         sys.stderr.write(f"Error: The directory '{target_path}' does not exist.\n")
         sys.exit(1)
 
-    output_path: Optional[Path] = None
+    output_path: Path | None = None
 
     # If stdout is redirected (e.g., `> relatorio.txt`), attempt to detect the target file so we can
     # exclude it from the scan. This prevents the output file from being included in itself.
     if not sys.stdout.isatty():
         try:
             # `sys.stdout.name` is typically the path when redirected to a file.
-            output_path = Path(os.path.realpath(getattr(sys.stdout, 'name', '')))
+            output_path = Path(os.path.realpath(getattr(sys.stdout, "name", "")))
         except Exception:
             output_path = None
 
@@ -287,7 +323,7 @@ def main() -> None:
     print("==================")
     print(f"Root: {target_path.name}")
     generator.generate_tree()
-    
+
     print("\n\nPROJECT FILE CONTENTS:")
     generator.dump_contents()
 
