@@ -453,7 +453,7 @@ SPEC = {
             chips="só biblioteca padrão  ·  Apache-2.0  ·  um arquivo, um comando",
             cards=[
                 "pacotes de terceiros importados pela ferramenta; os {imports} imports são todos da biblioteca padrão",
-                "versão mais antiga do Python que roda a ferramenta; as versões {failed} param na importação",
+                "versão mais antiga do Python que roda a ferramenta; as versões {failed} falham na importação",
                 "arquivos da pasta de exemplo que chegam à saída; ocultos, node_modules/, coverage/ e .svg são pulados",
                 "linhas de data/events.csv que chegam à saída; arquivos .csv, .log, .tsv, .jsonl e .sql mantêm no máximo {limit} linhas",
             ],
@@ -466,7 +466,7 @@ SPEC = {
             chips="solo biblioteca estándar  ·  Apache-2.0  ·  un archivo, un comando",
             cards=[
                 "paquetes de terceros que importa la herramienta; sus {imports} imports son todos de la biblioteca estándar",
-                "Python más antiguo que ejecuta la herramienta; las versiones {failed} se detienen en la importación",
+                "Python más antiguo que ejecuta la herramienta; las versiones {failed} fallan en la importación",
                 "archivos de ejemplo que llegan a la salida; se omiten ocultos, node_modules/, coverage/ y .svg",
                 "líneas de data/events.csv en la salida; .csv, .log, .tsv, .jsonl y .sql conservan como máximo {limit} líneas",
             ],
@@ -479,7 +479,7 @@ SPEC = {
             chips="solo libreria standard  ·  Apache-2.0  ·  un file, un comando",
             cards=[
                 "pacchetti di terze parti importati dallo strumento; i suoi {imports} import sono tutti della libreria standard",
-                "Python più vecchio che esegue lo strumento; Python {failed} si fermano all'importazione",
+                "Python più vecchio che esegue lo strumento; Python {failed} falliscono all'importazione",
                 "file della cartella di esempio che arrivano nell'output; nascosti, node_modules/, coverage/ e .svg sono saltati",
                 "righe di data/events.csv nell'output; .csv, .log, .tsv, .jsonl e .sql conservano al massimo {limit} righe",
             ],
@@ -492,7 +492,7 @@ SPEC = {
             chips="ספרייה סטנדרטית בלבד  ·  ‎Apache-2.0‎  ·  קובץ אחד, פקודה אחת",
             cards=[
                 "חבילות צד שלישי שהכלי מייבא; כל {imports} הייבואים שלו מהספרייה הסטנדרטית",
-                "גרסת Python הוותיקה ביותר שמריצה את הכלי; גרסאות {failed} נעצרות בייבוא",
+                "גרסת Python הוותיקה ביותר שמריצה את הכלי; גרסאות {failed} נכשלות בייבוא",
                 "קבצים מהדוגמה שמגיעים לפלט; מדולגים: מוסתרים, ‎node_modules/‎, ‎coverage/‎ ו-‎svg‎",
                 "שורות מ-‎data/events.csv‎ בפלט; קבצי ‎csv‎, ‎log‎, ‎tsv‎, ‎jsonl‎ ו-‎sql‎ שומרים לכל היותר {limit} שורות",
             ],

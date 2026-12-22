@@ -44,7 +44,7 @@
 
 1. **One text, in a repeatable order.** The tree comes first, then each file under a `FILE: <relative path>` header. The tree lists directories before files and the contents list the files of a folder before its subfolders, each sorted by name: the order is repeatable, but it is not the same in both parts. The output for the demo folder is byte-identical on every Python from 3.10 to 3.15 that runs the tool.
 2. **Defaults you can read.** 18 directory names, 7 file names and 26 extensions are skipped, and so are hidden files (except `.llmignore` and `.llmignore.example`, which are printed); files of 5 data and log types (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) keep at most their first 10 lines. A `.llmignore` file in the scanned folder adds rules.
-3. **Numbers that rebuild.** `python3 scripts/measure_demo.py` regenerates `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redraws the art from it, and 25 tests fail when a picture, a number, the expected output below or the structure of a translation drifts.
+3. **Numbers that rebuild.** `python3 scripts/measure_demo.py` regenerates `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redraws the art from it, and 25 tests check the pictures, the numbers, the expected output below and the structure of each translation, and fail when one of them drifts.
 
 ## See it work
 
@@ -168,7 +168,7 @@ Every file of the demo folder, measured on 2026-12-22 (`tests/test_brand_numbers
   <img alt="Demo folder: bytes on disk against bytes in the output: All files in the demo folder 5,551; Files that reach the output, before the cut 987; The output itself, tree and separators included 1,915" src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
-The output (1,915 bytes) is smaller than the folder (5,551 bytes) because the skipped files and the cut data file are left out, and larger than the files it prints before truncation (987 bytes) because it adds the tree and a header for each file. How this scales to a real repository was not measured here.
+The output (1,915 bytes) is smaller than the folder (5,551 bytes) because the four skipped files and the lines cut from the data file are left out, and larger than the files it prints before truncation (987 bytes) because it adds the tree and a header for each file. How this scales to a real repository was not measured here.
 
 ## What is and is not claimed
 
@@ -188,11 +188,11 @@ This repository has no hash chain and no signed manifest, and does not claim one
 ```bash
 python3 scripts/measure_demo.py      # rewrites data/demo-measurements.json
 python3 assets/brand/make_brand.py   # redraws assets/brand/*.svg and facts.json
-git status --short                   # prints nothing when the committed files are current
+git status --short assets data       # prints nothing when the committed art and data are current
 python3 -m pytest -q                 # 25 tests (pip install pytest)
 ```
 
-- The Python versions and the redirect probe are a dated record, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` prints the same record for your machine (it needs `uv` and the interpreters; `--write` replaces the committed file).
+- The Python versions and the redirect probe are a dated record, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` prints a record in the same format for your machine (it needs `uv` and the interpreters; `--write` replaces the committed file).
 - The archived software record is the Zenodo DOI under [Citation](#citation).
 
 ## Layout
@@ -246,4 +246,4 @@ The DOI above is the Zenodo record of the release `v0.1.1`, which is titled "LLM
 ## References
 
 - Architecture decisions: [0001, zero dependencies](docs/adr/0001-zero-dependencies.md); [0002, output safety](docs/adr/0002-output-safety-self-inclusion.md); [0003, community files](docs/adr/0003-community-health-files-and-a-private-conduct-channel.md); [0004, README art and five languages](docs/adr/0004-readme-art-and-five-languages.md).
-- Python documentation: [`os.walk`](https://docs.python.org/3/library/os.html#os.walk) and [`pathlib`](https://docs.python.org/3/library/pathlib.html), the two calls the tool uses to walk a folder.
+- Python documentation: [`os.walk`](https://docs.python.org/3/library/os.html#os.walk) and [`pathlib`](https://docs.python.org/3/library/pathlib.html), the function and the path module the tool uses to walk a folder.
