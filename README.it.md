@@ -9,7 +9,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343438-0f766e)](https://doi.org/10.5281/zenodo.18343438)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343437-0f766e)](https://doi.org/10.5281/zenodo.18343437)
 ![codice: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![dipendenze: 0](https://img.shields.io/badge/dependencies-0-0f766e)
@@ -235,14 +235,14 @@ docs/community/                  testi su contributi e condotta in altre quattro
   author       = {Flores, Carlos Ulisses},
   title        = {repo2llm},
   year         = {2026},
-  version      = {v0.1.1},
+  version      = {0.1.8},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.18343438},
-  url          = {https://doi.org/10.5281/zenodo.18343438}
+  doi          = {10.5281/zenodo.18343437},
+  url          = {https://doi.org/10.5281/zenodo.18343437}
 }
 ```
 
-Il DOI qui sopra è il record di Zenodo della versione `v0.1.1`, che ha il titolo "LLM Contextizer", il nome precedente di questo progetto. Il 2026-12-22 il DOI di concetto `10.5281/zenodo.18343437` elencava due record etichettati `v0.1.1`: `10.5281/zenodo.18343438`, citato qui e in `CITATION.cff`, e il più recente, `10.5281/zenodo.18343563` ([elenco dei record](data/zenodo-records-2026-12-22.json)). I file [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json) indicano la versione del repository, 0.1.8.
+Il DOI qui sopra è il DOI di concetto di repo2llm: risolve sempre all'ultimo record di Zenodo. I record di Zenodo sono entrambi etichettati `v0.1.1` e intitolati "LLM Contextizer", il nome precedente di questo progetto (`10.5281/zenodo.18343438` e il più recente `10.5281/zenodo.18343563`, [elenco dei record](data/zenodo-records-2026-12-22.json), letto il 2026-12-22); nessun record porta la versione del repository, 0.1.8, che è quella indicata da [`CITATION.cff`](CITATION.cff) e [`codemeta.json`](codemeta.json).
 
 ## Riferimenti
 

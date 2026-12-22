@@ -9,7 +9,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343438-0f766e)](https://doi.org/10.5281/zenodo.18343438)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18343437-0f766e)](https://doi.org/10.5281/zenodo.18343437)
 ![código: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![dependencias: 0](https://img.shields.io/badge/dependencies-0-0f766e)
@@ -235,14 +235,14 @@ docs/community/                  textos de contribución y de conducta en cuatro
   author       = {Flores, Carlos Ulisses},
   title        = {repo2llm},
   year         = {2026},
-  version      = {v0.1.1},
+  version      = {0.1.8},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.18343438},
-  url          = {https://doi.org/10.5281/zenodo.18343438}
+  doi          = {10.5281/zenodo.18343437},
+  url          = {https://doi.org/10.5281/zenodo.18343437}
 }
 ```
 
-El DOI anterior es el registro de Zenodo de la versión `v0.1.1`, que lleva el título "LLM Contextizer", el nombre anterior de este proyecto. El 2026-12-22, el DOI de concepto `10.5281/zenodo.18343437` listaba dos registros rotulados `v0.1.1`: `10.5281/zenodo.18343438`, citado aquí y en `CITATION.cff`, y el más nuevo, `10.5281/zenodo.18343563` ([lista de registros](data/zenodo-records-2026-12-22.json)). Los archivos [`CITATION.cff`](CITATION.cff) y [`codemeta.json`](codemeta.json) indican la versión del repositorio, 0.1.8.
+El DOI de arriba es el DOI de concepto de repo2llm: siempre resuelve al último registro de Zenodo. Los registros de Zenodo llevan ambos la etiqueta `v0.1.1` y el título "LLM Contextizer", el nombre anterior de este proyecto (`10.5281/zenodo.18343438` y el más nuevo `10.5281/zenodo.18343563`, [lista de registros](data/zenodo-records-2026-12-22.json), leída el 2026-12-22); ningún registro lleva la versión del repositorio, 0.1.8, que es la que nombran [`CITATION.cff`](CITATION.cff) y [`codemeta.json`](codemeta.json).
 
 ## Referencias
 

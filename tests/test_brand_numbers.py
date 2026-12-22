@@ -208,7 +208,7 @@ class TestMeasurements(unittest.TestCase):
         record = json.loads((DATA / "zenodo-records-2026-12-22.json").read_text(encoding="utf-8"))
         cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
         cited = re.search(r"^doi: (\S+)", cff, re.M).group(1)
-        self.assertIn(cited, [r["doi"] for r in record["records"]])
+        self.assertEqual(cited, record["concept_doi"])
         self.assertEqual(sum(r["is_latest"] for r in record["records"]), 1)
 
 
@@ -301,7 +301,8 @@ class TestReadmes(unittest.TestCase):
         version = re.search(r"^version: (\S+)", cff, re.M).group(1)
         record = json.loads((DATA / "zenodo-records-2026-12-22.json").read_text(encoding="utf-8"))
         cited = re.search(r"^doi: (\S+)", cff, re.M).group(1)
-        archived = next(r["version"] for r in record["records"] if r["doi"] == cited)
+        self.assertEqual(cited, record["concept_doi"])
+        archived = version  # the concept DOI names the project; the version is the repository's
         title = re.search(r'^title: "([^"]+)"', cff, re.M).group(1)
         for name in LANGS.values():
             text = _read(name)
