@@ -33,5 +33,5 @@
     "glob_in_name_rule_does_not_match": true,
     "pem_file_is_printed_by_default": true
   },
-  "tests": 5
+  "tests": 25
 }
