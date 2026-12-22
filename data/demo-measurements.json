@@ -31,7 +31,12 @@
   "ignore_rules": {
     "extension_rule_skips_pem": true,
     "glob_in_name_rule_does_not_match": true,
-    "pem_file_is_printed_by_default": true
+    "llmignore_file_itself_is_printed": true,
+    "pem_file_is_printed_by_default": true,
+    "short_file_gets_truncation_notice": true,
+    "symlink_to_outside_file_is_followed": true,
+    "two_dot_extension_rule_does_not_match": true,
+    "uppercase_extension_rule_does_not_match": true
   },
   "tests": 25
 }

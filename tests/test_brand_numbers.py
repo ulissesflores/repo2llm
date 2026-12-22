@@ -22,7 +22,8 @@ Pass or fail.
 
 How to run
 ----------
-``python3 -m pytest -q`` or ``python3 -m unittest discover -s tests`` from the repository root.
+``python3 -m pytest -q`` from the repository root. (``python3 -m unittest discover -s tests`` collects
+only the 20 checks of this file; the five tests of ``test_contextizer.py`` need pytest.)
 
 Status
 ------
@@ -69,7 +70,7 @@ md = _load("measure_demo", ROOT / "scripts" / "measure_demo.py")
 NUM = re.compile(r"(?:(?<!\w)[−+-])?\d+(?:[.,]\d+)*")
 TARGET = re.compile(r'(?:src|srcset|href)="([^"]+)"|\]\(([^)\s]+)\)')
 EXPECTED_BLOCK = re.compile(r"```text\n(PROJECT STRUCTURE:\n.*?)\n```", re.S)
-FILE_ROW = re.compile(r"^\| `([^`]+)` \| \u200e?([\d.,]+) \|", re.M)
+FILE_ROW = re.compile(r"^\| `([^`]+)` \| \u200e?([\d.,]+) \| (\u2713|\u2717)", re.M)
 
 
 def _read(name: str) -> str:
@@ -154,12 +155,21 @@ class TestMeasurements(unittest.TestCase):
 
     def test_output_is_identical_on_every_interpreter_that_runs_the_tool(self) -> None:
         live = hashlib.sha256(md.run_tool(md.DEMO)).hexdigest()
-        runs = [i for i in _frozen()["interpreters"] if i["runs"]]
-        self.assertGreaterEqual(len(runs), 6)
+        record = _frozen()
+        self.assertEqual(
+            [i["python"] for i in record["interpreters"]],
+            ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"],
+        )
+        self.assertEqual(record["not_installed"], [])
+        runs = [i for i in record["interpreters"] if i["runs"]]
+        self.assertEqual(
+            [i["python"] for i in runs], ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+        )
         self.assertEqual({i["output_sha256"] for i in runs}, {live})
 
     def test_self_inclusion_probe_supports_the_readme_wording(self) -> None:
         runs = [i for i in _frozen()["interpreters"] if i["runs"]]
+        self.assertEqual(len(runs), 6)
         for run in runs:
             probe = run["self_inclusion"]
             self.assertTrue(probe["listed_in_tree"] and probe["has_own_file_block"])
@@ -173,16 +183,21 @@ class TestMeasurements(unittest.TestCase):
         self.assertEqual(f["self_inclusion_default_embeds"], [embeds[0], embeds[-1]])
         self.assertEqual(f["self_inclusion_unbuffered_only"], ["3.14", "3.15"])
 
-    def test_ignore_rule_probes(self) -> None:
-        rules = json.loads((DATA / "demo-measurements.json").read_text(encoding="utf-8"))[
+    def test_rule_probes(self) -> None:
+        probes = json.loads((DATA / "demo-measurements.json").read_text(encoding="utf-8"))[
             "ignore_rules"
         ]
         self.assertEqual(
-            rules,
+            probes,
             {
                 "extension_rule_skips_pem": True,
                 "glob_in_name_rule_does_not_match": True,
+                "llmignore_file_itself_is_printed": True,
                 "pem_file_is_printed_by_default": True,
+                "short_file_gets_truncation_notice": True,
+                "symlink_to_outside_file_is_followed": True,
+                "two_dot_extension_rule_does_not_match": True,
+                "uppercase_extension_rule_does_not_match": True,
             },
         )
 
@@ -217,8 +232,8 @@ class TestPictures(unittest.TestCase):
             for theme in ("light", "dark"):
                 for kind, fn in draw.items():
                     self.assertEqual(
-                        (BRAND / f"{kind}-{lang}-{theme}.svg").read_text(encoding="utf-8"),
-                        fn(mb.SPEC, lang, theme, f),
+                        (BRAND / f"{kind}-{lang}-{theme}.svg").read_bytes(),
+                        fn(mb.SPEC, lang, theme, f).encode("utf-8"),
                         f"{kind} {lang} {theme}",
                     )
 
@@ -254,19 +269,22 @@ class TestReadmes(unittest.TestCase):
             block = EXPECTED_BLOCK.search(_read(name))
             self.assertIsNotNone(block, name)
             shown = block.group(1).splitlines()
-            self.assertGreaterEqual(len(shown), 40, name)
             self.assertEqual(shown, real[: len(shown)], name)
+            lang = next(k for k, v in LANGS.items() if v == name)
+            self.assertIn(mb.fmt(len(shown), lang, 0), _read(name), name)
+            self.assertLess(len(shown), len(real), name)
 
-    def test_every_file_of_the_demo_folder_is_listed_with_its_size(self) -> None:
+    def test_every_file_of_the_demo_folder_is_listed_with_its_size_and_fate(self) -> None:
         demo = md.DEMO
         sizes = {
             p.relative_to(demo).as_posix(): p.stat().st_size for p in demo.rglob("*") if p.is_file()
         }
+        output = md.run_tool(demo).decode("utf-8")
+        included = set(re.findall(r"^FILE: (.+)$", output, re.M))
         for name in LANGS.values():
-            listed = {
-                m.group(1): int(_normalise(m.group(2))) for m in FILE_ROW.finditer(_read(name))
-            }
-            self.assertEqual(listed, sizes, name)
+            rows = list(FILE_ROW.finditer(_read(name)))
+            self.assertEqual({m.group(1): int(_normalise(m.group(2))) for m in rows}, sizes, name)
+            self.assertEqual({m.group(1) for m in rows if m.group(3) == "\u2713"}, included, name)
 
     def test_doi_in_every_readme_is_the_one_of_the_citation_file(self) -> None:
         cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
@@ -284,9 +302,11 @@ class TestReadmes(unittest.TestCase):
         record = json.loads((DATA / "zenodo-records-2026-12-22.json").read_text(encoding="utf-8"))
         cited = re.search(r"^doi: (\S+)", cff, re.M).group(1)
         archived = next(r["version"] for r in record["records"] if r["doi"] == cited)
+        title = re.search(r'^title: "([^"]+)"', cff, re.M).group(1)
         for name in LANGS.values():
             text = _read(name)
             self.assertIn(f"version      = {{{archived}}}", text, name)
+            self.assertIn(f"title        = {{{title}}}", text, name)
             self.assertIn(version, text, name)
 
     def test_language_selector_marks_the_current_language(self) -> None:

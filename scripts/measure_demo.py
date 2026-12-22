@@ -7,8 +7,9 @@ Purpose
 Every number that the README art and the five README files show about the tool comes from
 this file: it runs ``src/contextizer.py`` on ``examples/demo-project`` and on small projects
 built in a temporary directory, and reads the module and the tests. Nothing is typed by hand.
-The numbers are portable: counts of files, lines and bytes of the captured standard output,
-plus booleans about the default rules.
+The numbers are counts of files, lines and bytes of the captured standard output, plus booleans
+about the rules. They do not depend on the machine as long as the checkout keeps LF line endings
+and UTF-8 text (the script asks the child process for UTF-8); only macOS and Linux were run.
 
 Inputs
 ------
@@ -154,20 +155,38 @@ def _tests() -> int:
 
 
 def _ignore_rules() -> dict:
-    """Check, in a temporary project, what the default rules and ``.llmignore`` do and do not do."""
+    """Probe, in a temporary project, what the rules do and do not do.
+
+    Returns
+    -------
+    dict
+        Booleans: the default rules and ``.llmignore`` extension rules, the limits of the
+        syntax (name wildcard, uppercase and two-dot extensions), the printing of ``.llmignore``
+        itself, a symbolic link to a file outside the folder, and the truncation notice of a
+        file that has fewer lines than the limit.
+    """
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp) / "probe"
         base.mkdir()
-        (base / "notes.txt").write_text("notes\n", encoding="utf-8")
-        (base / "server.pem").write_text("pem-marker\n", encoding="utf-8")
-        (base / "secret-1.txt").write_text("glob-marker\n", encoding="utf-8")
+        (Path(tmp) / "outside.txt").write_text("outside-marker\n", encoding="utf-8")
+        for name in ("notes.txt", "server.pem", "secret-1.txt", "a.KEY", "b.tar.zz"):
+            (base / name).write_text(f"{name}\n", encoding="utf-8")
+        (base / "tiny.csv").write_text("one,line\n", encoding="utf-8")
+        os.symlink(Path(tmp) / "outside.txt", base / "alias.txt")
         by_default = run_tool(base).decode("utf-8")
-        (base / ".llmignore").write_text("*.pem\nsecret-*.txt\n", encoding="utf-8")
+        (base / ".llmignore").write_text("*.pem\nsecret-*.txt\n*.KEY\n*.tar.zz\n", encoding="utf-8")
         with_rules = run_tool(base).decode("utf-8")
+    tiny = with_rules.split("FILE: tiny.csv")[1].split("FILE: ")[0]
     return {
         "pem_file_is_printed_by_default": "FILE: server.pem" in by_default,
         "extension_rule_skips_pem": "FILE: server.pem" not in with_rules,
         "glob_in_name_rule_does_not_match": "FILE: secret-1.txt" in with_rules,
+        "uppercase_extension_rule_does_not_match": "FILE: a.KEY" in with_rules,
+        "two_dot_extension_rule_does_not_match": "FILE: b.tar.zz" in with_rules,
+        "llmignore_file_itself_is_printed": "FILE: .llmignore" in with_rules,
+        "symlink_to_outside_file_is_followed": "outside-marker" in by_default,
+        "short_file_gets_truncation_notice": "[NOTE: File truncated" in tiny
+        and "[REMAINING CONTENT HIDDEN]" in tiny,
     }
 
 

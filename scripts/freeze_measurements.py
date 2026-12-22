@@ -18,13 +18,15 @@ that ``uv python find`` locates for 3.8 up to 3.15.
 
 Outputs
 -------
-``data/frozen-measurements.json`` with, for each interpreter, whether the tool runs, the
-first line of the error otherwise, the SHA-256 of the output on the demo project, and the
-self-inclusion probe.
+A JSON record with, for each interpreter that ``uv`` finds, whether the tool runs, the first line
+of the error otherwise, the SHA-256 of the output on the demo project and the self-inclusion
+probe; interpreters that are not installed are listed apart. Written to
+``data/frozen-measurements.json`` only with ``--write``.
 
 How to run
 ----------
-``python3 scripts/freeze_measurements.py`` from the repository root (needs ``uv``).
+``python3 scripts/freeze_measurements.py`` from the repository root (needs ``uv``) prints the
+record for this machine; ``--write`` replaces ``data/frozen-measurements.json`` with it.
 
 Status
 ------
@@ -43,6 +45,7 @@ import json
 import os
 import platform
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -85,7 +88,7 @@ def run(py: str, target: Path, stdout, unbuffered: bool = False) -> subprocess.C
     stdout : int or file object
         Where standard output goes.
     unbuffered : bool, optional
-        Start the child with ``-u`` (unbuffered standard streams) and without ``-I``.
+        Start the child with ``-u`` (unbuffered standard streams); ``-I`` is always on.
 
     Returns
     -------
@@ -94,7 +97,7 @@ def run(py: str, target: Path, stdout, unbuffered: bool = False) -> subprocess.C
     """
     env = {k: v for k, v in os.environ.items() if not k.startswith("PYTHON")}
     env.update({"PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"})
-    flags = ["-u"] if unbuffered else ["-I"]
+    flags = ["-I", "-u"] if unbuffered else ["-I"]
     return subprocess.run(
         [py, *flags, str(TOOL), str(target)],
         stdout=stdout,
@@ -128,7 +131,11 @@ def probe(py: str) -> dict:
 
         def redirected(unbuffered: bool, path: Path = own) -> tuple[int, str]:
             with path.open("wb") as fh:
-                run(py, base, fh, unbuffered)
+                done = run(py, base, fh, unbuffered)
+            if done.returncode != 0 or "PROJECT FILE CONTENTS:" not in path.read_text(
+                encoding="utf-8"
+            ):
+                raise RuntimeError(f"the probe run failed: {done.stderr.decode('utf-8')}")
             return path.stat().st_size, path.read_text(encoding="utf-8")
 
         sizes, text = [], ""
@@ -159,12 +166,12 @@ def probe(py: str) -> dict:
 
 
 def main() -> None:
-    """Measure every interpreter found and write ``data/frozen-measurements.json``."""
-    runs = []
+    """Measure every interpreter found; print the record, or write it with ``--write``."""
+    runs, missing = [], []
     for version in VERSIONS:
         py = interpreter(version)
         if not py:
-            runs.append({"python": version, "found": False})
+            missing.append(version)
             continue
         done = run(py, DEMO, subprocess.PIPE)
         full = subprocess.run(
@@ -176,7 +183,6 @@ def main() -> None:
         entry = {
             "python": version,
             "full_version": full,
-            "found": True,
             "runs": done.returncode == 0,
         }
         if done.returncode == 0:
@@ -190,9 +196,14 @@ def main() -> None:
         "system": platform.system(),
         "machine": platform.machine(),
         "interpreters": runs,
+        "not_installed": missing,
     }
-    OUT.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(OUT)
+    text = json.dumps(record, indent=2, sort_keys=True) + "\n"
+    if "--write" in sys.argv[1:]:
+        OUT.write_text(text, encoding="utf-8")
+        print(OUT)
+    else:
+        print(text, end="")
 
 
 if __name__ == "__main__":
