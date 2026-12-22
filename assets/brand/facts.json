@@ -1,0 +1,35 @@
+{
+  "third_party": 0,
+  "imports": 4,
+  "min_python": "3.10",
+  "max_python_measured": "3.15",
+  "failing_python": [
+    "3.8",
+    "3.9"
+  ],
+  "files_on_disk": 9,
+  "files_in_output": 5,
+  "files_skipped": 4,
+  "bytes_on_disk": 5551,
+  "bytes_of_included_files": 987,
+  "output_bytes": 1915,
+  "lines_on_disk": 30,
+  "lines_kept": 10,
+  "truncate_lines": 10,
+  "tests": 5,
+  "output_lines": 75,
+  "ignored_directory_names": 18,
+  "ignored_file_names": 7,
+  "ignored_extensions": 26,
+  "truncated_extensions": 5,
+  "interpreters_tested": 8,
+  "measured_on": "2026-12-22",
+  "self_inclusion_default_embeds": [
+    "3.10",
+    "3.13"
+  ],
+  "self_inclusion_unbuffered_only": [
+    "3.14",
+    "3.15"
+  ]
+}

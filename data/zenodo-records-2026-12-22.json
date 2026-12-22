@@ -1,0 +1,21 @@
+{
+  "concept_doi": "10.5281/zenodo.18343437",
+  "queried_on": "2026-12-22",
+  "records": [
+    {
+      "doi": "10.5281/zenodo.18343438",
+      "is_latest": false,
+      "publication_date": "2026-01-22",
+      "title": "LLM Contextizer",
+      "version": "v0.1.1"
+    },
+    {
+      "doi": "10.5281/zenodo.18343563",
+      "is_latest": true,
+      "publication_date": "2026-01-22",
+      "title": "LLM Contextizer",
+      "version": "v0.1.1"
+    }
+  ],
+  "source": "https://zenodo.org/api/records/18343438/versions"
+}
