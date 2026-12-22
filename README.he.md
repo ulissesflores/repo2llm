@@ -14,6 +14,7 @@
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![תלויות: ‎0](https://img.shields.io/badge/dependencies-0-0f766e)
 ![בדיקות: 25](https://img.shields.io/badge/tests-25_passing-0f766e)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18565/badge)](https://www.bestpractices.dev/projects/18565)
 
 </div>
 
