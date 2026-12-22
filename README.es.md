@@ -25,32 +25,33 @@
 > `scripts/measure_demo.py` y `scripts/freeze_measurements.py`.
 
 > [!WARNING]
-> **No es un detector de secretos, y la redirección a la carpeta escaneada no se excluye.** Un archivo `.pem` se imprime por defecto:
-> incluya los archivos privados en `.llmignore` y lea la salida antes de pegarla en cualquier sitio. Si escribe la salida en la carpeta que escanea
-> (`... > context.txt`), el archivo aparece en su propio árbol y en su propio bloque; en Python 3.10 a 3.13 además contiene una copia de lo que ya se había escrito
-> (en 3.14 y 3.15 solo con `python3 -u`; macOS, 2026-12-22). Escriba la salida fuera de la carpeta, o ponga el nombre del archivo en `.llmignore`.
+> **No es un detector de secretos, y la redirección a la carpeta escaneada no se excluye.** Un archivo `.pem` se imprime por defecto, el propio `.llmignore` se imprime
+> y se sigue un enlace simbólico a un archivo fuera de la carpeta: incluya los archivos privados en `.llmignore` y lea la salida antes de pegarla en cualquier sitio. Si escribe la salida en la carpeta que escanea
+> (`... > context.txt`), el archivo aparece en su propio árbol y en su propio bloque, y puede contener además una copia de lo que ya se había escrito en él: en la sonda de
+> `scripts/freeze_measurements.py` la contuvo en Python 3.10 a 3.13 y, en 3.14 y 3.15, solo con `python3 -u` (macOS, 2026-12-22); el resultado depende del búfer de salida y del tamaño de los archivos.
+> Escriba la salida fuera de la carpeta, o ponga el nombre del archivo en `.llmignore`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="0 paquetes de terceros que importa la herramienta; sus 4 imports son todos de la biblioteca estándar; 3.10+ Python más antiguo que ejecuta la herramienta; Python 3.8 y 3.9 se detiene en la importación; 5/9 archivos de ejemplo que llegan a la salida; se omiten ocultos, node_modules/, coverage/ y .svg; 10/30 líneas de data/events.csv que llegan a la salida; todo .csv, .log, .tsv, .jsonl y .sql se corta en 10 líneas" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="0 paquetes de terceros que importa la herramienta; sus 4 imports son todos de la biblioteca estándar; 3.10+ Python más antiguo que ejecuta la herramienta; las versiones 3.8 y 3.9 se detienen en la importación; 5/9 archivos de ejemplo que llegan a la salida; se omiten ocultos, node_modules/, coverage/ y .svg; 10/30 líneas de data/events.csv en la salida; .csv, .log, .tsv, .jsonl y .sql conservan como máximo 10 líneas" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 **Artículo:** ninguno. `repo2llm` es software, no el complemento de un estudio; el registro citable es el DOI de Zenodo, en [Cómo citar](#cómo-citar).
 
-`repo2llm` recorre la carpeta de un proyecto, imprime un árbol ASCII y luego imprime el contenido de cada archivo, todo en un solo texto, para el portapapeles o para una conversación con un modelo de lenguaje.
+`repo2llm` recorre la carpeta de un proyecto, imprime un árbol de carpetas dibujado con caracteres de caja y luego imprime el contenido de cada archivo, todo en un solo texto, para el portapapeles o para una conversación con un modelo de lenguaje.
 
 ## Qué aporta este repositorio
 
-1. **Un texto, en orden fijo.** Primero el árbol y después cada archivo bajo un encabezado `FILE: <ruta relativa>`, en orden fijo y ordenado. La salida de la carpeta de ejemplo es idéntica byte a byte en todo Python de 3.10 a 3.15 que ejecuta la herramienta.
-2. **Valores predeterminados que se pueden leer.** Se omiten 18 nombres de carpeta, 7 nombres de archivo y 26 extensiones, y también los archivos ocultos; los archivos de 5 tipos de datos y de registro (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) conservan solo las primeras 10 líneas. Un archivo `.llmignore` en la carpeta escaneada añade reglas.
-3. **Números que se reconstruyen.** `python3 scripts/measure_demo.py` regenera `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redibuja el arte a partir de él, y 25 pruebas fallan cuando una figura, un README o un número se desvía.
+1. **Un texto, en orden repetible.** Primero el árbol y después cada archivo bajo un encabezado `FILE: <ruta relativa>`. El árbol lista las carpetas antes que los archivos y el contenido lista los archivos de una carpeta antes que sus subcarpetas, cada parte ordenada por nombre: el orden se repite, pero no es el mismo en las dos partes. La salida de la carpeta de ejemplo es idéntica byte a byte en todo Python de 3.10 a 3.15 que ejecuta la herramienta.
+2. **Valores predeterminados que se pueden leer.** Se omiten 18 nombres de carpeta, 7 nombres de archivo y 26 extensiones, y también los archivos ocultos (salvo `.llmignore` y `.llmignore.example`, que se imprimen); los archivos de 5 tipos de datos y de registro (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) conservan como máximo las primeras 10 líneas. Un archivo `.llmignore` en la carpeta escaneada añade reglas.
+3. **Números que se reconstruyen.** `python3 scripts/measure_demo.py` regenera `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redibuja el arte a partir de él, y 25 pruebas fallan cuando una figura, un número, la salida esperada de abajo o la estructura de una traducción se desvía.
 
 ## Véalo funcionar
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/demo-dark.gif">
-  <img alt="Grabación de terminal: python3 src/contextizer.py examples/demo-project imprime el árbol de carpetas y el contenido de los archivos incluidos; una segunda ejecución con wc muestra el tamaño de la salida" src="assets/demo/demo-light.gif" width="760">
+  <img alt="Grabación de terminal: las primeras 24 líneas de lo que imprime python3 src/contextizer.py examples/demo-project y, después, el recuento de líneas y de bytes de la salida completa con wc" src="assets/demo/demo-light.gif" width="760">
 </picture>
 </p>
 
@@ -61,9 +62,9 @@
 | Ejecución | un archivo, `src/contextizer.py`; solo biblioteca estándar (4 imports: `argparse`, `os`, `pathlib`, `sys`) |
 | Python | 3.10 a 3.15 (8 intérpretes probados, 3.8 a 3.15); 3.8 y 3.9 fallan en la importación |
 | Entrada | cualquier carpeta local |
-| Salida | un árbol ASCII y luego cada archivo bajo un encabezado `FILE:`, por la salida estándar |
-| Reglas predeterminadas | 18 nombres de carpeta, 7 nombres de archivo, 26 extensiones, archivos ocultos |
-| Corte | 5 tipos de archivo cortados a 10 líneas |
+| Salida | un árbol de carpetas y luego cada archivo bajo un encabezado `FILE:`, por la salida estándar |
+| Reglas predeterminadas | 18 nombres de carpeta, 7 nombres de archivo, 26 extensiones, archivos ocultos (salvo `.llmignore` y su ejemplo) |
+| Corte | 5 tipos de archivo conservan como máximo 10 líneas; el aviso de corte se imprime incluso para un archivo más corto |
 | Configuración | un `.llmignore` opcional en la carpeta escaneada |
 | Pruebas | 25 (`python3 -m pytest -q`) |
 
@@ -132,9 +133,9 @@ python3 src/contextizer.py /ruta/al/proyecto > /tmp/context.txt
 
 Cree un archivo `.llmignore` en la raíz del proyecto que escanea. La sintaxis es mínima a propósito, y `.llmignore.example` sirve de plantilla:
 
-- `nombre/` ignora una carpeta por su nombre;
-- `*.ext` ignora una extensión;
-- `archivo` ignora un nombre de archivo exacto (no hay comodín en un nombre: `secret-*.txt` no coincide con nada).
+- `nombre/` ignora una carpeta por su nombre, a cualquier profundidad;
+- `*.ext` ignora una extensión, escrita en minúsculas y con un punto (`*.KEY` y `*.tar.zz` no coinciden con nada);
+- `archivo` ignora un nombre de archivo exacto, a cualquier profundidad; no hay comodín en un nombre (`secret-*.txt` solo coincide con un archivo que se llame literalmente así).
 
 ```txt
 # carpetas, por nombre
@@ -152,32 +153,32 @@ Cada archivo de la carpeta de ejemplo, medido el 2026-12-22 (`tests/test_brand_n
 
 | Archivo | Bytes | En la salida |
 |---|---:|---|
-| `.editorconfig` | 12 | omitido: archivo oculto |
-| `README.md` | 87 | incluido |
-| `coverage/summary.txt` | 1.891 | omitido: nombre de carpeta ignorado |
-| `data/events.csv` | 468 | incluido, cortado en 10 líneas |
-| `docs/diagram.svg` | 184 | omitido: extensión ignorada |
-| `docs/notes.md` | 87 | incluido |
-| `node_modules/left-pad/index.js` | 2.477 | omitido: nombre de carpeta ignorado |
-| `src/greet.js` | 179 | incluido |
-| `src/index.js` | 166 | incluido |
+| `.editorconfig` | 12 | ✗ omitido: archivo oculto |
+| `README.md` | 87 | ✓ incluido |
+| `coverage/summary.txt` | 1.891 | ✗ omitido: nombre de carpeta ignorado |
+| `data/events.csv` | 468 | ✓ incluido, cortado en 10 líneas |
+| `docs/diagram.svg` | 184 | ✗ omitido: extensión ignorada |
+| `docs/notes.md` | 87 | ✓ incluido |
+| `node_modules/left-pad/index.js` | 2.477 | ✗ omitido: nombre de carpeta ignorado |
+| `src/greet.js` | 179 | ✓ incluido |
+| `src/index.js` | 166 | ✓ incluido |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-es-dark.svg">
   <img alt="Carpeta de ejemplo: bytes en disco frente a bytes en la salida: Todos los archivos de la carpeta de ejemplo 5.551; Archivos que llegan a la salida, antes del corte 987; La salida en sí, con árbol y separadores 1.915" src="assets/brand/chart-es-light.svg" width="100%">
 </picture>
 
-La salida (1.915 bytes) es mayor que los archivos que imprime antes del corte (987 bytes) porque añade el árbol y un encabezado por archivo; en una carpeta tan pequeña, el marco pesa más de lo que ahorran los archivos omitidos. No se midió aquí cómo escala esto en un repositorio real.
+La salida (1.915 bytes) es menor que la carpeta (5.551 bytes) porque deja fuera los archivos omitidos y el archivo de datos cortado, y mayor que los archivos que imprime antes del corte (987 bytes) porque añade el árbol y un encabezado por archivo. No se midió aquí cómo escala esto en un repositorio real.
 
 ## Qué se afirma y qué no
 
 | Afirmado (y probado) | No afirmado |
 |---|---|
-| La herramienta imprime un árbol y luego cada archivo, en orden fijo y ordenado; en la carpeta de ejemplo la salida es idéntica byte a byte en Python 3.10 a 3.15 | Salida idéntica en otros sistemas operativos o sistemas de archivos: solo se midió macOS |
-| La herramienta importa 0 paquetes fuera de la biblioteca estándar | Que no tenga defectos; las 25 pruebas fijan el comportamiento descrito aquí |
-| Funciona en Python 3.10 a 3.15 y falla en la importación en 3.8 y 3.9 (fechado el 2026-12-22, `data/frozen-measurements.json`) | Compatibilidad con Python anterior a 3.10 |
-| Se omiten los archivos ocultos, los nombres de carpeta y las extensiones de la lista; el archivo de datos conserva 10 líneas | Detección de secretos, recuento de tokens, lectura de `.gitignore` o comodines en los nombres de `.llmignore`: un archivo `.pem` se imprime si no lo incluye en la lista |
-| Con la salida redirigida a la carpeta escaneada, el archivo aparece en su propio árbol y en su propio bloque; los remedios de `.llmignore` y de la salida fuera de la carpeta se ejecutaron y funcionan | La exclusión que describe el [ADR 0002](docs/adr/0002-output-safety-self-inclusion.md): en macOS no ocurre, en ninguno de los intérpretes medidos |
+| La herramienta imprime un árbol y luego cada archivo, en orden repetible; en la carpeta de ejemplo la salida es idéntica byte a byte en Python 3.10 a 3.15 | Salida idéntica en otros sistemas operativos o sistemas de archivos (solo se midió macOS), ni el mismo orden en el árbol y en el contenido |
+| La herramienta importa 0 paquetes fuera de la biblioteca estándar | Que no tenga defectos: las 25 pruebas comprueban los ejemplos que contienen, y la prueba de redirección existente no detecta el comportamiento descrito abajo |
+| Funciona en Python 3.10 a 3.15 y falla en la importación en las versiones 3.8 y 3.9 (fechado el 2026-12-22, `data/frozen-measurements.json`) | Compatibilidad con Python anterior a 3.10 |
+| Se omiten los archivos ocultos (salvo `.llmignore` y su ejemplo), los nombres de carpeta y las extensiones de la lista; el archivo de datos conserva 10 líneas | Detección de secretos, recuento de tokens, lectura de `.gitignore`, comodines en los nombres de `.llmignore`, reglas de extensión con mayúsculas o dos puntos, contención de enlaces simbólicos (un enlace a un archivo fuera de la carpeta se imprime), un límite de tamaño para archivos fuera de los tipos cortados, ni un aviso de corte correcto para un archivo corto: un archivo `.pem` se imprime si no lo incluye en la lista |
+| Con la salida redirigida a la carpeta escaneada, el archivo aparece en su propio árbol y en su propio bloque; los remedios de `.llmignore` y de la salida fuera de la carpeta se ejecutaron y funcionan | La exclusión que describe el [ADR 0002](docs/adr/0002-output-safety-self-inclusion.md): en macOS no ocurre, en ninguno de los intérpretes medidos; que el archivo contenga además una copia de su propia salida depende del búfer y del tamaño de los archivos |
 | Tamaños de la carpeta de ejemplo y de su salida | Velocidad, memoria o tamaño de la salida en un repositorio real, ni comparación alguna con otras herramientas |
 
 ## Integridad
@@ -191,14 +192,14 @@ git status --short                   # no imprime nada cuando los archivos versi
 python3 -m pytest -q                 # 25 pruebas (pip install pytest)
 ```
 
-- Las versiones de Python y la sonda de la redirección son un registro fechado, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` las mide de nuevo en su máquina (necesita `uv` y los intérpretes).
+- Las versiones de Python y la sonda de la redirección son un registro fechado, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` imprime el mismo registro para su máquina (necesita `uv` y los intérpretes; `--write` sustituye el archivo versionado).
 - El registro de software archivado es el DOI de Zenodo, en [Cómo citar](#cómo-citar).
 
 ## Estructura
 
 ```text
 src/contextizer.py               la herramienta: un archivo, solo biblioteca estándar
-examples/demo-project/           la carpeta en la que se mide cada número de este README
+examples/demo-project/           la carpeta detrás de los números de archivos, de corte y de tamaño de la salida
 scripts/measure_demo.py          mide la herramienta en la carpeta de ejemplo -> data/demo-measurements.json
 scripts/freeze_measurements.py   registro fechado de las versiones de Python y de la sonda de redirección
 data/                            archivos de medición y la lista de registros de Zenodo

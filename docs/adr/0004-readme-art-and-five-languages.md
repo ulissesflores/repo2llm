@@ -17,16 +17,17 @@ code: what it prints on a known folder, which Python versions run it, how it beh
 
 ## Decision
 
-1. `examples/demo-project` is the one folder every number is measured on. `scripts/measure_demo.py` runs the tool on it and
-   writes `data/demo-measurements.json`; the tests re-run the script and compare.
+1. `examples/demo-project` is the folder behind the file-count, truncation and output-size numbers. `scripts/measure_demo.py`
+   runs the tool on it, probes the ignore rules in a temporary folder, and writes `data/demo-measurements.json`; the tests
+   re-run the script and compare.
 2. Facts that depend on the machine (the Python versions that run the tool, the redirect probe) are measured once by
    `scripts/freeze_measurements.py` and kept as a dated record, `data/frozen-measurements.json`. The tests read it and do not
    re-run it: stdout buffering differs between systems and between Python versions, so a re-run would make the suite flaky.
 3. `assets/brand/make_brand.py` draws the banner, the four finding cards and the chart in five languages and two themes, reading
-   only the two data files. Nothing is typed by hand.
-4. `tests/test_brand_numbers.py` locks the data files, every picture byte for byte, the headline numbers in each of the five
-   README files, the real first lines of the tool's output, the size of each demo file, and the structural parity of the
-   five files. It lives in `tests/` because this repository has no sealed file set, and the CI already runs `tests/`.
+   only the two data files and the text of its spec; the numbers in the pictures are not typed by hand.
+4. `tests/test_brand_numbers.py` locks the data files, every SVG byte for byte (the PNG lockups are only checked to exist), the headline numbers in each of
+   the five README files, the first lines of the tool's output shown in the README, the size and fate of each demo file, the
+   citation fields, and the structural parity of the five files; it does not check prose. It lives in `tests/` because this repository has no sealed file set, and the CI already runs `tests/`.
 5. The README states what was measured, including that the output exclusion described in ADR 0002 does not happen on macOS.
    It does not repeat the comparison with other tools (not measured here) or the speed claim.
 6. The terminal recording in `assets/demo/` is made last, from the demo folder, with a plain prompt.
@@ -39,8 +40,10 @@ code: what it prints on a known folder, which Python versions run it, how it beh
 
 ## Consequences
 
+- The tests check the numbers and structure above, not every sentence: a claim written in prose can still drift.
 - A change to the tool that alters the demo output, the defaults or the tests fails the suite until the two data files, the art
   and the README files are regenerated.
+- `python3 -m pytest -q` runs the 25 tests; `unittest discover` collects only the 20 of the new file.
 - The frozen record is a dated measurement of one system (macOS, arm64); it says nothing about Linux or Windows until the script
   is run there.
 - The README no longer says that ADR 0002 is in effect; the ADR still describes the intended behaviour.

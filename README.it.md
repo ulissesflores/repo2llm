@@ -25,32 +25,33 @@
 > `scripts/measure_demo.py` e `scripts/freeze_measurements.py`.
 
 > [!WARNING]
-> **Non è un rilevatore di segreti, e il reindirizzamento dentro la cartella scansionata non viene escluso.** Un file `.pem` viene stampato per impostazione predefinita:
-> elenchi i file privati in `.llmignore` e legga l'output prima di incollarlo altrove. Se scrive l'output nella cartella che scansiona
-> (`... > context.txt`), il file compare nel proprio albero e nel proprio blocco; su Python da 3.10 a 3.13 contiene anche una copia di ciò che era già stato scritto
-> (su 3.14 e 3.15 solo con `python3 -u`; macOS, 2026-12-22). Scriva l'output fuori dalla cartella, oppure metta il nome del file in `.llmignore`.
+> **Non è un rilevatore di segreti, e il reindirizzamento dentro la cartella scansionata non viene escluso.** Un file `.pem` viene stampato per impostazione predefinita, viene stampato lo stesso `.llmignore`
+> e un collegamento simbolico a un file fuori dalla cartella viene seguito: elenchi i file privati in `.llmignore` e legga l'output prima di incollarlo altrove. Se scrive l'output nella cartella che scansiona
+> (`... > context.txt`), il file compare nel proprio albero e nel proprio blocco, e può contenere anche una copia di ciò che vi era già stato scritto: nella sonda di
+> `scripts/freeze_measurements.py` l'ha contenuta su Python da 3.10 a 3.13 e, su 3.14 e 3.15, solo con `python3 -u` (macOS, 2026-12-22); il risultato dipende dal buffer di output e dalla dimensione dei file.
+> Scriva l'output fuori dalla cartella, oppure metta il nome del file in `.llmignore`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0 pacchetti di terze parti importati dallo strumento; i suoi 4 import sono tutti della libreria standard; 3.10+ Python più vecchio che esegue lo strumento; Python 3.8 e 3.9 si ferma all'importazione; 5/9 file della cartella di esempio che arrivano nell'output; nascosti, node_modules/, coverage/ e .svg sono saltati; 10/30 righe di data/events.csv che arrivano nell'output; ogni file .csv, .log, .tsv, .jsonl e .sql è tagliato a 10 righe" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="0 pacchetti di terze parti importati dallo strumento; i suoi 4 import sono tutti della libreria standard; 3.10+ Python più vecchio che esegue lo strumento; Python 3.8 e 3.9 si fermano all'importazione; 5/9 file della cartella di esempio che arrivano nell'output; nascosti, node_modules/, coverage/ e .svg sono saltati; 10/30 righe di data/events.csv nell'output; .csv, .log, .tsv, .jsonl e .sql conservano al massimo 10 righe" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 **Articolo:** nessuno. `repo2llm` è software, non il materiale di accompagnamento di uno studio; il riferimento citabile è il DOI di Zenodo, in [Come citare](#come-citare).
 
-`repo2llm` scansiona la cartella di un progetto, stampa un albero ASCII e poi stampa il contenuto di ogni file, tutto in un unico testo, per gli appunti o per una conversazione con un modello linguistico.
+`repo2llm` scansiona la cartella di un progetto, stampa un albero delle cartelle disegnato con caratteri di riquadro e poi stampa il contenuto di ogni file, tutto in un unico testo, per gli appunti o per una conversazione con un modello linguistico.
 
 ## Che cosa contribuisce questo repository
 
-1. **Un testo, in ordine fisso.** Prima l'albero, poi ogni file sotto un'intestazione `FILE: <percorso relativo>`, in ordine fisso e ordinato. L'output della cartella di esempio è identico byte per byte su ogni Python da 3.10 a 3.15 che esegue lo strumento.
-2. **Valori predefiniti leggibili.** Sono saltati 18 nomi di cartella, 7 nomi di file e 26 estensioni, e anche i file nascosti; i file di 5 tipi di dati e di log (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) conservano solo le prime 10 righe. Un file `.llmignore` nella cartella scansionata aggiunge regole.
-3. **Numeri che si ricostruiscono.** `python3 scripts/measure_demo.py` rigenera `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` ridisegna la grafica a partire da esso, e 25 test falliscono quando una figura, un README o un numero si discosta.
+1. **Un testo, in ordine ripetibile.** Prima l'albero, poi ogni file sotto un'intestazione `FILE: <percorso relativo>`. L'albero elenca le cartelle prima dei file e il contenuto elenca i file di una cartella prima delle sue sottocartelle, ciascuna parte ordinata per nome: l'ordine si ripete, ma non è lo stesso nelle due parti. L'output della cartella di esempio è identico byte per byte su ogni Python da 3.10 a 3.15 che esegue lo strumento.
+2. **Valori predefiniti leggibili.** Sono saltati 18 nomi di cartella, 7 nomi di file e 26 estensioni, e anche i file nascosti (tranne `.llmignore` e `.llmignore.example`, che vengono stampati); i file di 5 tipi di dati e di log (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) conservano al massimo le prime 10 righe. Un file `.llmignore` nella cartella scansionata aggiunge regole.
+3. **Numeri che si ricostruiscono.** `python3 scripts/measure_demo.py` rigenera `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` ridisegna la grafica a partire da esso, e 25 test falliscono quando una figura, un numero, l'output atteso qui sotto o la struttura di una traduzione si discosta.
 
 ## Guardalo in azione
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/demo-dark.gif">
-  <img alt="Registrazione del terminale: python3 src/contextizer.py examples/demo-project stampa l'albero delle cartelle e il contenuto dei file inclusi; una seconda esecuzione con wc mostra la dimensione dell'output" src="assets/demo/demo-light.gif" width="760">
+  <img alt="Registrazione del terminale: le prime 24 righe di ciò che python3 src/contextizer.py examples/demo-project stampa e, poi, il conteggio di righe e di byte dell'intero output con wc" src="assets/demo/demo-light.gif" width="760">
 </picture>
 </p>
 
@@ -61,9 +62,9 @@
 | Esecuzione | un file, `src/contextizer.py`; solo libreria standard (4 import: `argparse`, `os`, `pathlib`, `sys`) |
 | Python | da 3.10 a 3.15 (8 interpreti provati, da 3.8 a 3.15); 3.8 e 3.9 falliscono all'importazione |
 | Input | qualsiasi cartella locale |
-| Output | un albero ASCII e poi ogni file sotto un'intestazione `FILE:`, sullo standard output |
-| Regole predefinite | 18 nomi di cartella, 7 nomi di file, 26 estensioni, file nascosti |
-| Taglio | 5 tipi di file tagliati a 10 righe |
+| Output | un albero delle cartelle e poi ogni file sotto un'intestazione `FILE:`, sullo standard output |
+| Regole predefinite | 18 nomi di cartella, 7 nomi di file, 26 estensioni, file nascosti (tranne `.llmignore` e il suo esempio) |
+| Taglio | 5 tipi di file conservano al massimo 10 righe; l'avviso di taglio viene stampato anche per un file più corto |
 | Configurazione | un `.llmignore` facoltativo nella cartella scansionata |
 | Test | 25 (`python3 -m pytest -q`) |
 
@@ -132,9 +133,9 @@ python3 src/contextizer.py /percorso/del/progetto > /tmp/context.txt
 
 Crei un file `.llmignore` nella radice del progetto che scansiona. La sintassi è minima di proposito, e `.llmignore.example` serve da modello:
 
-- `nome/` ignora una cartella per nome;
-- `*.ext` ignora un'estensione;
-- `file` ignora un nome di file esatto (non c'è jolly in un nome: `secret-*.txt` non corrisponde a nulla).
+- `nome/` ignora una cartella per nome, a qualsiasi profondità;
+- `*.ext` ignora un'estensione, scritta in minuscolo con un punto (`*.KEY` e `*.tar.zz` non corrispondono a nulla);
+- `file` ignora un nome di file esatto, a qualsiasi profondità; non c'è jolly in un nome (`secret-*.txt` corrisponde solo a un file che si chiami letteralmente così).
 
 ```txt
 # cartelle, per nome
@@ -152,32 +153,32 @@ Ogni file della cartella di esempio, misurato il 2026-12-22 (`tests/test_brand_n
 
 | File | Byte | Nell'output |
 |---|---:|---|
-| `.editorconfig` | 12 | saltato: file nascosto |
-| `README.md` | 87 | incluso |
-| `coverage/summary.txt` | 1.891 | saltato: nome di cartella ignorato |
-| `data/events.csv` | 468 | incluso, tagliato a 10 righe |
-| `docs/diagram.svg` | 184 | saltato: estensione ignorata |
-| `docs/notes.md` | 87 | incluso |
-| `node_modules/left-pad/index.js` | 2.477 | saltato: nome di cartella ignorato |
-| `src/greet.js` | 179 | incluso |
-| `src/index.js` | 166 | incluso |
+| `.editorconfig` | 12 | ✗ saltato: file nascosto |
+| `README.md` | 87 | ✓ incluso |
+| `coverage/summary.txt` | 1.891 | ✗ saltato: nome di cartella ignorato |
+| `data/events.csv` | 468 | ✓ incluso, tagliato a 10 righe |
+| `docs/diagram.svg` | 184 | ✗ saltato: estensione ignorata |
+| `docs/notes.md` | 87 | ✓ incluso |
+| `node_modules/left-pad/index.js` | 2.477 | ✗ saltato: nome di cartella ignorato |
+| `src/greet.js` | 179 | ✓ incluso |
+| `src/index.js` | 166 | ✓ incluso |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-it-dark.svg">
   <img alt="Cartella di esempio: byte su disco contro byte nell'output: Tutti i file della cartella di esempio 5.551; File che arrivano nell'output, prima del taglio 987; L'output stesso, con albero e separatori 1.915" src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
-L'output (1.915 byte) è più grande dei file che stampa prima del taglio (987 byte) perché aggiunge l'albero e un'intestazione per ogni file; in una cartella così piccola la cornice pesa più di quanto risparmino i file saltati. Come questo scali su un repository reale non è stato misurato qui.
+L'output (1.915 byte) è più piccolo della cartella (5.551 byte) perché lascia fuori i file saltati e il file di dati tagliato, e più grande dei file che stampa prima del taglio (987 byte) perché aggiunge l'albero e un'intestazione per ogni file. Come questo scali su un repository reale non è stato misurato qui.
 
 ## Che cosa si afferma e che cosa no
 
 | Affermato (e testato) | Non affermato |
 |---|---|
-| Lo strumento stampa un albero e poi ogni file, in ordine fisso e ordinato; sulla cartella di esempio l'output è identico byte per byte su Python da 3.10 a 3.15 | Output identico su altri sistemi operativi o file system: è stato misurato solo macOS |
-| Lo strumento importa 0 pacchetti al di fuori della libreria standard | Che sia privo di difetti; i 25 test fissano il comportamento descritto qui |
-| Funziona su Python da 3.10 a 3.15 e fallisce all'importazione su 3.8 e 3.9 (datato 2026-12-22, `data/frozen-measurements.json`) | Supporto a Python precedente a 3.10 |
-| File nascosti, nomi di cartella ed estensioni dell'elenco sono saltati; il file di dati conserva 10 righe | Rilevamento di segreti, conteggio dei token, lettura di `.gitignore` o jolly nei nomi di `.llmignore`: un file `.pem` viene stampato se non lo si elenca |
-| Con l'output reindirizzato dentro la cartella scansionata, il file compare nel proprio albero e nel proprio blocco; i rimedi con `.llmignore` e con l'output fuori dalla cartella sono stati eseguiti e funzionano | L'esclusione che descrive l'[ADR 0002](docs/adr/0002-output-safety-self-inclusion.md): su macOS non avviene, su nessuno degli interpreti misurati |
+| Lo strumento stampa un albero e poi ogni file, in ordine ripetibile; sulla cartella di esempio l'output è identico byte per byte su Python da 3.10 a 3.15 | Output identico su altri sistemi operativi o file system (è stato misurato solo macOS), o lo stesso ordine nell'albero e nel contenuto |
+| Lo strumento importa 0 pacchetti al di fuori della libreria standard | Che sia privo di difetti: i 25 test verificano gli esempi che contengono, e il test di reindirizzamento esistente non rileva il comportamento descritto più sotto |
+| Funziona su Python da 3.10 a 3.15 e fallisce all'importazione sulle versioni 3.8 e 3.9 (datato 2026-12-22, `data/frozen-measurements.json`) | Supporto a Python precedente a 3.10 |
+| File nascosti (tranne `.llmignore` e il suo esempio), nomi di cartella ed estensioni dell'elenco sono saltati; il file di dati conserva 10 righe | Rilevamento di segreti, conteggio dei token, lettura di `.gitignore`, jolly nei nomi di `.llmignore`, regole di estensione con maiuscole o due punti, contenimento dei collegamenti simbolici (un collegamento a un file fuori dalla cartella viene stampato), un limite di dimensione per i file fuori dai tipi tagliati, o un avviso di taglio corretto per un file corto: un file `.pem` viene stampato se non lo si elenca |
+| Con l'output reindirizzato dentro la cartella scansionata, il file compare nel proprio albero e nel proprio blocco; i rimedi con `.llmignore` e con l'output fuori dalla cartella sono stati eseguiti e funzionano | L'esclusione che descrive l'[ADR 0002](docs/adr/0002-output-safety-self-inclusion.md): su macOS non avviene, su nessuno degli interpreti misurati; se il file contenga anche una copia del proprio output dipende dal buffer e dalla dimensione dei file |
 | Dimensioni della cartella di esempio e del suo output | Velocità, memoria o dimensione dell'output su un repository reale, né alcun confronto con altri strumenti |
 
 ## Integrità
@@ -191,14 +192,14 @@ git status --short                   # non stampa nulla quando i file versionati
 python3 -m pytest -q                 # 25 test (pip install pytest)
 ```
 
-- Le versioni di Python e la sonda del reindirizzamento sono un registro datato, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` le misura di nuovo sulla sua macchina (servono `uv` e gli interpreti).
+- Le versioni di Python e la sonda del reindirizzamento sono un registro datato, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` stampa lo stesso registro per la sua macchina (servono `uv` e gli interpreti; `--write` sostituisce il file versionato).
 - Il registro del software archiviato è il DOI di Zenodo, in [Come citare](#come-citare).
 
 ## Struttura
 
 ```text
 src/contextizer.py               lo strumento: un file, solo libreria standard
-examples/demo-project/           la cartella su cui è misurato ogni numero di questo README
+examples/demo-project/           la cartella dietro i numeri di file, di taglio e di dimensione dell'output
 scripts/measure_demo.py          misura lo strumento sulla cartella di esempio -> data/demo-measurements.json
 scripts/freeze_measurements.py   registro datato delle versioni di Python e della sonda di reindirizzamento
 data/                            file di misura e l'elenco dei record di Zenodo
