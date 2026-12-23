@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "@id": "https://doi.org/10.5281/zenodo.18343437",
   "name": "repo2llm",
-  "description": "Zero-dependency CLI that produces an LLM-optimized text snapshot of a repository (ASCII tree plus concatenated file contents) with deterministic ordering, ignore rules, truncation of log-like files, and stdout self-inclusion safety.",
+  "description": "Zero-dependency CLI that produces one text from a repository: a directory tree in a repeatable order, followed by the contents of the files that its rules keep, with log-like files cut to their first lines.",
   "codeRepository": "https://github.com/ulissesflores/repo2llm",
   "identifier": "https://doi.org/10.5281/zenodo.18343437",
   "sameAs": [

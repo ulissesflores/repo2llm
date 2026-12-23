@@ -241,7 +241,9 @@ class ContextGenerator:
             connector = "└── " if is_last else "├── "
             print(f"{prefix}{connector}{path.name}")
 
-            if path.is_dir():
+            # A linked folder is listed but not entered: links can loop or leave the root, and
+            # os.walk() does not follow them in dump_contents() either.
+            if path.is_dir() and not path.is_symlink():
                 extension = "    " if is_last else "│   "
                 self.generate_tree(path, prefix + extension)
 

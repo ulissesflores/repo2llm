@@ -47,3 +47,7 @@ code: what it prints on a known folder, which Python versions run it, how it beh
 - The frozen record is a dated measurement of one system (macOS, arm64); it says nothing about Linux or Windows until the script
   is run there.
 - The README no longer says that ADR 0002 is in effect; the ADR still describes the intended behaviour.
+
+## Update (2026-12-23)
+
+The tool now excludes the redirected file; see the update of ADR 0002. The suite has 30 tests.

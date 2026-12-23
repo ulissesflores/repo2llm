@@ -38,5 +38,5 @@
     "two_dot_extension_rule_does_not_match": true,
     "uppercase_extension_rule_does_not_match": true
   },
-  "tests": 25
+  "tests": 30
 }

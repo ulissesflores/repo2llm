@@ -371,13 +371,7 @@ def measure() -> dict:
     failing = [i["python"] for i in runs if not i["runs"]]
     working = [i["python"] for i in runs if i["runs"]]
     d = demo["demo"]
-    probes = {i["python"]: i["self_inclusion"] for i in runs if i["runs"]}
-    embeds = [v for v, p in probes.items() if p["default_run_embeds_own_output"]]
-    unbuffered_only = [
-        v
-        for v, p in probes.items()
-        if not p["default_run_embeds_own_output"] and p["unbuffered_run_embeds_own_output"]
-    ]
+    probes = [i["self_inclusion"] for i in runs if i["runs"]]
     return {
         "third_party": len(demo["dependencies"]["third_party"]),
         "imports": len(demo["dependencies"]["imports"]),
@@ -401,8 +395,11 @@ def measure() -> dict:
         "truncated_extensions": demo["defaults"]["truncated_extensions"],
         "interpreters_tested": len(runs),
         "measured_on": frozen["measured_on"],
-        "self_inclusion_default_embeds": [embeds[0], embeds[-1]],
-        "self_inclusion_unbuffered_only": [unbuffered_only[0], unbuffered_only[-1]],
+        "redirected_file_excluded": not any(
+            p["listed_in_tree"] or p["has_own_file_block"] or p["unbuffered_run_embeds_own_output"]
+            for p in probes
+        ),
+        "piped_file_excluded": not any(p["piped_output_file_is_printed"] for p in probes),
     }
 
 
@@ -441,8 +438,8 @@ SPEC = {
             cards=[
                 "third-party packages imported by the tool; its {imports} imports are all standard library",
                 "oldest Python that runs the tool; Python {failed} fail at import",
-                "files of the demo folder that reach the output; hidden files, node_modules/, coverage/ and .svg are skipped",
-                "lines of data/events.csv that reach the output; .csv, .log, .tsv, .jsonl and .sql files keep at most {limit} lines",
+                "files of the demo folder that reach the output; default rules skip the rest",
+                "lines of data/events.csv in the output; five data and log types keep at most {limit}",
             ],
             chart_title="Demo folder: bytes on disk against bytes in the output",
             note="Measured by scripts/measure_demo.py on examples/demo-project; the output adds the tree and the separators and cuts data/events.csv.",
@@ -452,10 +449,10 @@ SPEC = {
             tag="Árvore de pastas mais o conteúdo dos arquivos, em um só texto de ordem fixa. {deps} dependências; pasta de exemplo: {disk} arquivos no disco, {out} na saída.",
             chips="só biblioteca padrão  ·  Apache-2.0  ·  um arquivo, um comando",
             cards=[
-                "pacotes de terceiros importados pela ferramenta; os {imports} imports são todos da biblioteca padrão",
-                "versão mais antiga do Python que roda a ferramenta; as versões {failed} falham na importação",
-                "arquivos da pasta de exemplo que chegam à saída; ocultos, node_modules/, coverage/ e .svg são pulados",
-                "linhas de data/events.csv que chegam à saída; arquivos .csv, .log, .tsv, .jsonl e .sql mantêm no máximo {limit} linhas",
+                "pacotes de terceiros; os {imports} imports são da biblioteca padrão",
+                "versão mínima do Python; as versões {failed} falham na importação",
+                "arquivos do exemplo que chegam à saída; as regras padrão pulam os demais",
+                "linhas de data/events.csv na saída; cinco tipos de dado e log mantêm no máximo {limit}",
             ],
             chart_title="Pasta de exemplo: bytes no disco contra bytes na saída",
             note="Medido por scripts/measure_demo.py em examples/demo-project; a saída soma a árvore e os separadores e corta data/events.csv.",
@@ -465,10 +462,10 @@ SPEC = {
             tag="Árbol de carpetas más el contenido de los archivos, en un solo texto de orden fijo. {deps} dependencias; carpeta de ejemplo: {disk} archivos en disco, {out} en la salida.",
             chips="solo biblioteca estándar  ·  Apache-2.0  ·  un archivo, un comando",
             cards=[
-                "paquetes de terceros que importa la herramienta; sus {imports} imports son todos de la biblioteca estándar",
-                "Python más antiguo que ejecuta la herramienta; las versiones {failed} fallan en la importación",
-                "archivos de ejemplo que llegan a la salida; se omiten ocultos, node_modules/, coverage/ y .svg",
-                "líneas de data/events.csv en la salida; .csv, .log, .tsv, .jsonl y .sql conservan como máximo {limit} líneas",
+                "paquetes de terceros; sus {imports} imports son de la biblioteca estándar",
+                "versión mínima de Python; las versiones {failed} fallan en la importación",
+                "archivos de ejemplo que llegan a la salida; las reglas por defecto omiten el resto",
+                "líneas de data/events.csv en la salida; cinco tipos guardan como máximo {limit}",
             ],
             chart_title="Carpeta de ejemplo: bytes en disco frente a bytes en la salida",
             note="Medido por scripts/measure_demo.py en examples/demo-project; la salida suma el árbol y los separadores y corta data/events.csv.",
@@ -478,10 +475,10 @@ SPEC = {
             tag="Albero delle cartelle più il contenuto dei file, in un unico testo di ordine fisso. {deps} dipendenze; cartella di esempio: {disk} file su disco, {out} nell'output.",
             chips="solo libreria standard  ·  Apache-2.0  ·  un file, un comando",
             cards=[
-                "pacchetti di terze parti importati dallo strumento; i suoi {imports} import sono tutti della libreria standard",
+                "pacchetti di terze parti; i {imports} import sono della libreria standard",
                 "Python più vecchio che esegue lo strumento; Python {failed} falliscono all'importazione",
-                "file della cartella di esempio che arrivano nell'output; nascosti, node_modules/, coverage/ e .svg sono saltati",
-                "righe di data/events.csv nell'output; .csv, .log, .tsv, .jsonl e .sql conservano al massimo {limit} righe",
+                "file di esempio che arrivano nell'output; le regole predefinite saltano gli altri",
+                "righe di data/events.csv nell'output; cinque tipi ne tengono al massimo {limit}",
             ],
             chart_title="Cartella di esempio: byte su disco contro byte nell'output",
             note="Misurato da scripts/measure_demo.py su examples/demo-project; l'output aggiunge l'albero e i separatori e taglia data/events.csv.",
@@ -493,8 +490,8 @@ SPEC = {
             cards=[
                 "חבילות צד שלישי שהכלי מייבא; כל {imports} הייבואים שלו מהספרייה הסטנדרטית",
                 "גרסת Python הוותיקה ביותר שמריצה את הכלי; גרסאות {failed} נכשלות בייבוא",
-                "קבצים מהדוגמה שמגיעים לפלט; מדולגים: מוסתרים, ‎node_modules/‎, ‎coverage/‎ ו-‎svg‎",
-                "שורות מ-‎data/events.csv‎ בפלט; קבצי ‎csv‎, ‎log‎, ‎tsv‎, ‎jsonl‎ ו-‎sql‎ שומרים לכל היותר {limit} שורות",
+                "קבצים מהדוגמה שמגיעים לפלט; כללי ברירת המחדל מדלגים על השאר",
+                "שורות של קובץ הנתונים בפלט; חמישה סוגי נתונים ויומן שומרים לכל היותר {limit}",
             ],
             chart_title="תיקיית הדוגמה: בתים בדיסק מול בתים בפלט",
             note="נמדד על ידי ‎scripts/measure_demo.py‎ על ‎examples/demo-project‎; הפלט מוסיף עץ ומפרידים, וקובץ הנתונים ‎events.csv‎ נחתך.",

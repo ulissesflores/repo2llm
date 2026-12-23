@@ -15,7 +15,6 @@ venv/
 
 # Secrets / env
 .env
-.env.*
 *.pem
 *.key
 

@@ -5,7 +5,7 @@
   <img alt="repo2llm: A folder tree plus the contents of its files, as one text in a fixed order. 0 dependencies; demo folder: 9 files on disk, 5 in the output." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**One command turns a codebase into one text an LLM can read: the folder tree, then the contents of each file, with nothing but the Python standard library.**
+**One command turns a codebase into one text an LLM can read: the folder tree, then the contents of the files its rules keep, with nothing but the Python standard library.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -13,39 +13,36 @@
 ![code: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-0f766e)
-![tests: 25](https://img.shields.io/badge/tests-25_passing-0f766e)
+![tests: 30](https://img.shields.io/badge/tests-30_passing-0f766e)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18565/badge)](https://www.bestpractices.dev/projects/18565)
 
 </div>
 
 > [!IMPORTANT]
-> **Finding.** On the demo folder [`examples/demo-project`](examples/demo-project), **9 files** on disk (5,551 bytes)
-> become **5 files** in an output of 75 lines and 1,915 bytes; the other 4 are skipped by the default rules, and the data
-> file keeps **10 of its 30 lines**. The tool imports **0** third-party packages and runs on **Python 3.10 to 3.15**
-> with byte-identical output on all of them; Python 3.8 and 3.9 stop at import. Measured on 2026-12-22 by
-> `scripts/measure_demo.py` and `scripts/freeze_measurements.py`.
+> **Finding.** On the demo folder [`examples/demo-project`](examples/demo-project), **5 of the 9 files** reach the output; the default
+> rules skip the rest, and a data file keeps only its first lines. The text is therefore a selection, not a full copy of the folder.
+> Behaviour on a real repository was not measured.
 
 > [!WARNING]
-> **It is not a secret scanner, and a redirect into the scanned folder is not excluded.** A `.pem` file is printed by default, `.llmignore` itself is printed,
-> and a symbolic link to a file outside the folder is followed: list private files in `.llmignore` and read the output before you paste it. If you write the output into the folder you scan
-> (`... > context.txt`), the file appears in its own tree and in its own block, and it may also hold a copy of what had been written to it: in the probe of
-> `scripts/freeze_measurements.py` it did on Python 3.10 to 3.13 and, on 3.14 and 3.15, only with `python3 -u` (macOS, 2026-12-22); the result depends on output buffering and file sizes.
-> Write the output outside the folder, or put its file name in `.llmignore`.
+> **It is not a secret scanner.** A `.pem` file is printed by default, `.llmignore` itself is printed,
+> and a symbolic link to a file outside the folder is followed: list private files in `.llmignore` and read the output before you paste it. If you redirect the output into the folder you scan
+> (`> context.txt`), the tool leaves that file out. Release 0.1.8 does not, and through a pipe (`| tee context.txt`) no version can: there,
+> write the output outside the folder, or put its file name in `.llmignore`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="0 third-party packages imported by the tool; its 4 imports are all standard library; 3.10+ oldest Python that runs the tool; Python 3.8 and 3.9 fail at import; 5/9 files of the demo folder that reach the output; hidden files, node_modules/, coverage/ and .svg are skipped; 10/30 lines of data/events.csv that reach the output; .csv, .log, .tsv, .jsonl and .sql files keep at most 10 lines" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="0 third-party packages imported by the tool; its 4 imports are all standard library; 3.10+ oldest Python that runs the tool; Python 3.8 and 3.9 fail at import; 5/9 files of the demo folder that reach the output; default rules skip the rest; 10/30 lines of data/events.csv in the output; five data and log types keep at most 10" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 **Article:** none. `repo2llm` is software, not the companion of a study; the citable record is the Zenodo DOI under [Citation](#citation).
 
-`repo2llm` scans a project directory, prints a directory tree drawn with box characters, and then prints the contents of each file, all as one text for the clipboard or a chat with a language model.
+`repo2llm` scans a project directory, prints a directory tree drawn with box characters, and then prints the contents of each kept file, all as one text for the clipboard or a chat with a language model.
 
 ## What this contributes
 
-1. **One text, in a repeatable order.** The tree comes first, then each file under a `FILE: <relative path>` header. The tree lists directories before files and the contents list the files of a folder before its subfolders, each sorted by name: the order is repeatable, but it is not the same in both parts. The output for the demo folder is byte-identical on every Python from 3.10 to 3.15 that runs the tool.
-2. **Defaults you can read.** 18 directory names, 7 file names and 26 extensions are skipped, and so are hidden files (except `.llmignore` and `.llmignore.example`, which are printed); files of 5 data and log types (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) keep at most their first 10 lines. A `.llmignore` file in the scanned folder adds rules.
-3. **Numbers that rebuild.** `python3 scripts/measure_demo.py` regenerates `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redraws the art from it, and 25 tests check the pictures, the numbers, the expected output below and the structure of each translation, and fail when one of them drifts.
+1. **One text, in a repeatable order.** The tree comes first, then each kept file under a `FILE: <relative path>` header. The tree lists directories before files and the contents list the files of a folder before its subfolders, each sorted by name: the order is repeatable, but it is not the same in both parts. The output for the demo folder is byte-identical on every Python from 3.10 to 3.15 that runs the tool.
+2. **Defaults you can read.** 18 directory names, 7 file names and 26 extensions are skipped, and so are hidden files and folders (except `.llmignore` and `.llmignore.example`, which are printed); files of 5 data and log types (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) keep at most their first 10 lines. A `.llmignore` file in the scanned folder adds rules.
+3. **Numbers that rebuild.** `python3 scripts/measure_demo.py` regenerates `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redraws the art from it, and 30 tests check the pictures, the headline numbers, the expected output below and the structure of each translation. They do not check every sentence.
 
 ## See it work
 
@@ -63,11 +60,11 @@
 | Runtime | one file, `src/contextizer.py`; standard library only (4 imports: `argparse`, `os`, `pathlib`, `sys`) |
 | Python | 3.10 to 3.15 (8 interpreters tried, 3.8 to 3.15); 3.8 and 3.9 fail at import |
 | Input | any local directory |
-| Output | a directory tree, then each file under a `FILE:` header, on standard output |
-| Default rules | 18 directory names, 7 file names, 26 extensions, hidden files (except `.llmignore` and its example) |
+| Output | a directory tree, then each kept file under a `FILE:` header, on standard output |
+| Default rules | 18 directory names, 7 file names, 26 extensions, hidden files and folders (except `.llmignore` and its example) |
 | Truncation | 5 file types keep at most 10 lines; the truncation notice prints even for a shorter file |
 | Configuration | an optional `.llmignore` in the scanned folder |
-| Tests | 25 (`python3 -m pytest -q`) |
+| Tests | 30 (`python3 -m pytest -q`) |
 
 ## Quick start
 
@@ -136,7 +133,7 @@ Create a `.llmignore` file at the root of the project you scan. The syntax is de
 
 - `name/` ignores a directory by name, at any depth;
 - `*.ext` ignores an extension, written in lowercase with one dot (`*.KEY` and `*.tar.zz` match nothing);
-- `filename` ignores one exact file name, at any depth; there is no wildcard in a name (`secret-*.txt` matches only a file literally called that).
+- `filename` ignores one exact file name, at any depth; there is no wildcard in a name (`secret-*.txt` matches only a file literally called that), and a path such as `conf/creds.json` matches nothing.
 
 ```txt
 # directories, by name
@@ -175,11 +172,11 @@ The output (1,915 bytes) is smaller than the folder (5,551 bytes) because the fo
 
 | Claimed (and tested) | Not claimed |
 |---|---|
-| The tool prints a tree and then each file, in a repeatable order; on the demo folder the output is byte-identical on Python 3.10 to 3.15 | Identical output on other operating systems or file systems (only macOS was measured), or the same order in the tree and in the contents |
-| The tool imports 0 packages outside the standard library | That it is free of defects: the 25 tests check the examples they contain, and the existing redirect test does not detect the behaviour described below |
-| It runs on Python 3.10 to 3.15 and fails at import on 3.8 and 3.9 (dated 2026-12-22, `data/frozen-measurements.json`) | Support for Python before 3.10 |
-| Hidden files (except `.llmignore` and its example), listed directory names and extensions are skipped; the data file keeps 10 lines | Secret detection, token counting, `.gitignore` parsing, wildcards in `.llmignore` names, uppercase or two-dot extension rules, containment of symbolic links (a link to a file outside the folder is printed), a size limit for files outside the truncated types, or a truncation notice that is correct for a short file: a `.pem` file is printed unless you list it |
-| With the output redirected into the scanned folder, the file is listed in its own tree and block; the `.llmignore` and outside-the-folder remedies were run and work | The exclusion that [ADR 0002](docs/adr/0002-output-safety-self-inclusion.md) describes: on macOS it does not happen, on any of the interpreters measured; whether the file also holds a copy of its own output depends on buffering and file sizes |
+| The tool prints a tree and then each kept file, in a repeatable order; on the demo folder the output is byte-identical on Python 3.10 to 3.15 | Identical output on other operating systems or file systems (only macOS was measured), or the same order in the tree and in the contents |
+| The tool imports 0 packages outside the standard library | That it is free of defects: the 30 tests check the examples they contain |
+| It runs on Python 3.10 to 3.15 and fails at import on 3.8 and 3.9 (dated 2026-12-23, `data/frozen-measurements.json`) | Support for Python before 3.10 |
+| Hidden files and folders (except `.llmignore` and its example), listed names and extensions are skipped, and so is what a `.llmignore` rule names; the data file keeps 10 lines; a linked folder is listed by name only (release 0.1.8 follows it in the tree, and looping links can stall it) | Secret detection, token counting, `.gitignore` parsing, wildcards in `.llmignore` names, uppercase or two-dot extension rules, containment of symbolic links (a link to a file outside the folder is printed), a size limit for files outside the truncated types, or a truncation notice that is correct for a short file: a `.pem` file is printed unless you list it |
+| With the output redirected into the scanned folder, the file is left out of the tree and of the contents, on every interpreter measured ([ADR 0002](docs/adr/0002-output-safety-self-inclusion.md)) | The same through a pipe (`\| tee`), where the file is printed, or in release 0.1.8, which prints it; the `.llmignore` and outside-the-folder remedies were run and work |
 | Sizes of the demo folder and of its output | Speed, memory or output size on a real repository, or any comparison with other tools |
 
 ## Integrity
@@ -190,10 +187,10 @@ This repository has no hash chain and no signed manifest, and does not claim one
 python3 scripts/measure_demo.py      # rewrites data/demo-measurements.json
 python3 assets/brand/make_brand.py   # redraws assets/brand/*.svg and facts.json
 git status --short assets data       # prints nothing when the committed art and data are current
-python3 -m pytest -q                 # 25 tests (pip install pytest)
+python3 -m pytest -q                 # 30 tests (pip install pytest)
 ```
 
-- The Python versions and the redirect probe are a dated record, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` prints a record in the same format for your machine (it needs `uv` and the interpreters; `--write` replaces the committed file).
+- The Python versions and the redirect probe are a dated record, `data/frozen-measurements.json` (macOS, arm64, 2026-12-23). `python3 scripts/freeze_measurements.py` prints a record in the same format for your machine (it needs `uv` and the interpreters; `--write` replaces the committed file).
 - The archived software record is the Zenodo DOI under [Citation](#citation).
 
 ## Layout
@@ -227,6 +224,8 @@ docs/community/                  contributing and conduct texts in four more lan
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/repo2llm)
 
 ## Citation
 
