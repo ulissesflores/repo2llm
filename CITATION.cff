@@ -5,7 +5,7 @@ type: software
 version: 0.1.8
 doi: 10.5281/zenodo.18343437
 url: "https://doi.org/10.5281/zenodo.18343437"
-date-released: 2026-01-22
+date-released: 2026-05-11
 authors:
   - family-names: Flores
     given-names: Carlos Ulisses
@@ -14,11 +14,9 @@ authors:
 repository-code: "https://github.com/ulissesflores/repo2llm"
 license: Apache-2.0
 abstract: >
-  Zero-dependency CLI that generates an LLM-optimized textual context from a codebase
-  by emitting a deterministic ASCII directory tree followed by concatenated file
-  contents. The tool applies safe-by-default heuristics for noise filtering,
-  truncation of log-like files, and protection against stdout self-inclusion when
-  redirecting output to a file within the scanned root.
+  Zero-dependency CLI that generates one text from a codebase: a directory tree in a repeatable
+  order, followed by the contents of the files that its rules keep. Default rules skip
+  hidden files, listed names and extensions, and cut log-like files to their first lines.
 keywords:
   - LLM tooling
   - Context windows
@@ -36,6 +34,6 @@ preferred-citation:
   version: 0.1.8
   doi: 10.5281/zenodo.18343437
   url: "https://doi.org/10.5281/zenodo.18343437"
-  date-released: 2026-01-22
+  date-released: 2026-05-11
   year: 2026
 

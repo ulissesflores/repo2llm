@@ -5,7 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on *Keep a Changelog*, and this project adheres to *Semantic Versioning*.
 
 ## [Unreleased]
-- (placeholder)
+### Fixed
+- The file that receives a redirected output is left out of the tree and of the contents. Release 0.1.8 prints it.
+- A linked folder is listed by name and not entered; looping links could stall the run.
+
+### Changed
+- Metadata no longer promises the output exclusion for release 0.1.8, and gives that release its tag date, 2026-05-11.
 
 ## [0.1.0] - 2026-01-22
 ### Added
@@ -48,3 +53,6 @@ The format is based on *Keep a Changelog*, and this project adheres to *Semantic
 ### Changed
 - Added ready-to-copy citation formats (BibTeX and APA) in README for improved scholarly usability (no runtime changes).
 
+## [0.1.8] - 2026-05-11
+### Changed
+- Renamed from LLM Contextizer to repo2llm; README example output and comparison table (no runtime changes).

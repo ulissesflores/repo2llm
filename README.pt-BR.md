@@ -5,7 +5,7 @@
   <img alt="repo2llm: Árvore de pastas mais o conteúdo dos arquivos, em um só texto de ordem fixa. 0 dependências; pasta de exemplo: 9 arquivos no disco, 5 na saída." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
-**Um comando transforma um repositório em um texto que um LLM consegue ler: a árvore de pastas e, depois, o conteúdo de cada arquivo, usando só a biblioteca padrão do Python.**
+**Um comando transforma um repositório em um texto que um LLM consegue ler: a árvore de pastas e, depois, o conteúdo dos arquivos que as regras mantêm, usando só a biblioteca padrão do Python.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -13,7 +13,7 @@
 ![código: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0f766e)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0f766e)
 ![dependências: 0](https://img.shields.io/badge/dependencies-0-0f766e)
-![testes: 25](https://img.shields.io/badge/tests-25_passing-0f766e)
+![testes: 30](https://img.shields.io/badge/tests-30_passing-0f766e)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18565/badge)](https://www.bestpractices.dev/projects/18565)
 
 </div>
@@ -36,13 +36,13 @@
 
 **Artigo:** nenhum. O `repo2llm` é software, não o companheiro de um estudo; o registro citável é o DOI do Zenodo, em [Como citar](#como-citar).
 
-O `repo2llm` varre uma pasta de projeto, imprime uma árvore de pastas desenhada com caracteres de desenho de linhas e depois imprime o conteúdo de cada arquivo, tudo em um só texto, para a área de transferência ou para uma conversa com um modelo de linguagem.
+O `repo2llm` varre uma pasta de projeto, imprime uma árvore de pastas desenhada com caracteres de desenho de linhas e depois imprime o conteúdo de cada arquivo mantido, tudo em um só texto, para a área de transferência ou para uma conversa com um modelo de linguagem.
 
 ## O que este repositório contribui
 
-1. **Um texto, em ordem reproduzível.** A árvore vem primeiro, depois cada arquivo sob um cabeçalho `FILE: <caminho relativo>`. A árvore lista as pastas antes dos arquivos e o conteúdo lista os arquivos de uma pasta antes das subpastas, cada parte ordenada por nome: a ordem se repete, mas não é a mesma nas duas partes. A saída da pasta de exemplo é idêntica byte a byte em todo Python do 3.10 ao 3.15 que roda a ferramenta.
-2. **Padrões que dá para ler.** 18 nomes de pasta, 7 nomes de arquivo e 26 extensões são pulados, assim como os arquivos ocultos (exceto `.llmignore` e `.llmignore.example`, que são impressos); arquivos de 5 tipos de dados e de log (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) mantêm no máximo as primeiras 10 linhas. Um arquivo `.llmignore` na pasta varrida acrescenta regras.
-3. **Números que se reconstroem.** `python3 scripts/measure_demo.py` regera `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redesenha a arte a partir dele, e 25 testes falham quando uma figura, um número, a saída esperada abaixo ou a estrutura de uma tradução se desvia.
+1. **Um texto, em ordem reproduzível.** A árvore vem primeiro, depois cada arquivo mantido sob um cabeçalho `FILE: <caminho relativo>`. A árvore lista as pastas antes dos arquivos e o conteúdo lista os arquivos de uma pasta antes das subpastas, cada parte ordenada por nome: a ordem se repete, mas não é a mesma nas duas partes. A saída da pasta de exemplo é idêntica byte a byte em todo Python do 3.10 ao 3.15 que roda a ferramenta.
+2. **Padrões que dá para ler.** 18 nomes de pasta, 7 nomes de arquivo e 26 extensões são pulados, assim como arquivos e pastas ocultos (exceto `.llmignore` e `.llmignore.example`, que são impressos); arquivos de 5 tipos de dados e de log (`.csv`, `.log`, `.tsv`, `.jsonl`, `.sql`) mantêm no máximo as primeiras 10 linhas. Um arquivo `.llmignore` na pasta varrida acrescenta regras.
+3. **Números que se reconstroem.** `python3 scripts/measure_demo.py` regera `data/demo-measurements.json`, `python3 assets/brand/make_brand.py` redesenha a arte a partir dele, e 30 testes conferem as figuras, os números principais, a saída esperada abaixo e a estrutura de cada tradução. Eles não conferem cada frase.
 
 ## Veja funcionando
 
@@ -60,11 +60,11 @@ O `repo2llm` varre uma pasta de projeto, imprime uma árvore de pastas desenhada
 | Execução | um arquivo, `src/contextizer.py`; só biblioteca padrão (4 imports: `argparse`, `os`, `pathlib`, `sys`) |
 | Python | 3.10 ao 3.15 (8 interpretadores testados, 3.8 ao 3.15); 3.8 e 3.9 falham na importação |
 | Entrada | qualquer pasta local |
-| Saída | uma árvore de pastas e, depois, cada arquivo sob um cabeçalho `FILE:`, na saída padrão |
-| Regras padrão | 18 nomes de pasta, 7 nomes de arquivo, 26 extensões, arquivos ocultos (exceto `.llmignore` e o exemplo dele) |
+| Saída | uma árvore de pastas e, depois, cada arquivo mantido sob um cabeçalho `FILE:`, na saída padrão |
+| Regras padrão | 18 nomes de pasta, 7 nomes de arquivo, 26 extensões, arquivos e pastas ocultos (exceto `.llmignore` e o exemplo dele) |
 | Truncamento | 5 tipos de arquivo mantêm no máximo 10 linhas; o aviso de corte é impresso até para um arquivo mais curto |
 | Configuração | um `.llmignore` opcional na pasta varrida |
-| Testes | 25 (`python3 -m pytest -q`) |
+| Testes | 30 (`python3 -m pytest -q`) |
 
 ## Início rápido
 
@@ -133,7 +133,7 @@ Crie um arquivo `.llmignore` na raiz do projeto que você varre. A sintaxe é m�
 
 - `nome/` ignora uma pasta pelo nome, em qualquer profundidade;
 - `*.ext` ignora uma extensão, escrita em minúsculas com um ponto (`*.KEY` e `*.tar.zz` não correspondem a nenhum arquivo);
-- `arquivo` ignora um nome de arquivo exato, em qualquer profundidade; não há curinga em nome (`secret-*.txt` corresponde apenas a um arquivo que se chame literalmente assim).
+- `arquivo` ignora um nome de arquivo exato, em qualquer profundidade; não há curinga em nome (`secret-*.txt` corresponde apenas a um arquivo que se chame literalmente assim), e um caminho como `conf/creds.json` não corresponde a nada.
 
 ```txt
 # pastas, pelo nome
@@ -172,10 +172,10 @@ A saída (1.915 bytes) é menor que a pasta (5.551 bytes) porque deixa de fora o
 
 | Afirmado (e testado) | Não afirmado |
 |---|---|
-| A ferramenta imprime uma árvore e, depois, cada arquivo, em ordem reproduzível; na pasta de exemplo a saída é idêntica byte a byte no Python 3.10 ao 3.15 | Saída idêntica em outros sistemas operacionais ou sistemas de arquivos (só o macOS foi medido), ou a mesma ordem na árvore e no conteúdo |
-| A ferramenta importa 0 pacotes fora da biblioteca padrão | Que não tenha defeitos: os 25 testes conferem os exemplos que contêm |
-| Roda no Python 3.10 ao 3.15 e falha na importação nas versões 3.8 e 3.9 (datado de 2026-12-22, `data/frozen-measurements.json`) | Suporte a Python anterior ao 3.10 |
-| Arquivos ocultos (exceto `.llmignore` e o exemplo dele), nomes de pasta e extensões da lista são pulados; o arquivo de dados mantém 10 linhas | Detecção de segredos, contagem de tokens, leitura de `.gitignore`, curingas em nomes do `.llmignore`, regras de extensão com maiúsculas ou mais de um ponto, restrição dos links simbólicos à pasta (um link para arquivo fora da pasta é impresso), limite de tamanho para arquivos fora dos tipos cortados, ou um aviso de corte correto para arquivo curto: um arquivo `.pem` é impresso se você não o listar |
+| A ferramenta imprime uma árvore e, depois, cada arquivo mantido, em ordem reproduzível; na pasta de exemplo a saída é idêntica byte a byte no Python 3.10 ao 3.15 | Saída idêntica em outros sistemas operacionais ou sistemas de arquivos (só o macOS foi medido), ou a mesma ordem na árvore e no conteúdo |
+| A ferramenta importa 0 pacotes fora da biblioteca padrão | Que não tenha defeitos: os 30 testes conferem os exemplos que contêm |
+| Roda no Python 3.10 ao 3.15 e falha na importação nas versões 3.8 e 3.9 (datado de 2026-12-23, `data/frozen-measurements.json`) | Suporte a Python anterior ao 3.10 |
+| Arquivos e pastas ocultos (exceto `.llmignore` e o exemplo dele), nomes e extensões da lista são pulados, assim como o que uma regra do `.llmignore` indica; o arquivo de dados mantém 10 linhas; um link para pasta aparece só pelo nome (a versão 0.1.8 entra nele ao montar a árvore, e links em ciclo podem travá-la) | Detecção de segredos, contagem de tokens, leitura de `.gitignore`, curingas em nomes do `.llmignore`, regras de extensão com maiúsculas ou mais de um ponto, restrição dos links simbólicos à pasta (um link para arquivo fora da pasta é impresso), limite de tamanho para arquivos fora dos tipos cortados, ou um aviso de corte correto para arquivo curto: um arquivo `.pem` é impresso se você não o listar |
 | Com a saída redirecionada para dentro da pasta varrida, o arquivo fica fora da árvore e do conteúdo, em todos os interpretadores testados ([ADR 0002](docs/adr/0002-output-safety-self-inclusion.md)) | O mesmo por um pipe (`\| tee`), em que o arquivo é impresso, ou na versão 0.1.8, que o imprime; as duas soluções do `.llmignore` e da saída fora da pasta foram executadas e funcionam |
 | Tamanhos da pasta de exemplo e da sua saída | Velocidade, memória ou tamanho da saída num repositório real, ou qualquer comparação com outras ferramentas |
 
@@ -187,7 +187,7 @@ Este repositório não tem cadeia de hash nem manifesto assinado, e não afirma 
 python3 scripts/measure_demo.py      # regrava data/demo-measurements.json
 python3 assets/brand/make_brand.py   # redesenha assets/brand/*.svg e facts.json
 git status --short assets data       # não imprime nada quando a arte e os dados versionados estão em dia
-python3 -m pytest -q                 # 25 testes (pip install pytest)
+python3 -m pytest -q                 # 30 testes (pip install pytest)
 ```
 
 - As versões do Python e o teste de redirecionamento são um registro datado, `data/frozen-measurements.json` (macOS, arm64, 2026-12-23). `python3 scripts/freeze_measurements.py` imprime um registro no mesmo formato para a sua máquina (precisa do `uv` e dos interpretadores; `--write` substitui o arquivo versionado).

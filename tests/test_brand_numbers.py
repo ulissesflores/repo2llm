@@ -23,7 +23,7 @@ Pass or fail.
 How to run
 ----------
 ``python3 -m pytest -q`` from the repository root. (``python3 -m unittest discover -s tests`` collects
-only the 20 checks of this file; the five tests of ``test_contextizer.py`` need pytest.)
+only the 20 checks of this file; the ten tests of ``test_contextizer.py`` need pytest.)
 
 Status
 ------

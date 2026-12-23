@@ -16,7 +16,7 @@
   "lines_on_disk": 30,
   "lines_kept": 10,
   "truncate_lines": 10,
-  "tests": 25,
+  "tests": 30,
   "output_lines": 75,
   "ignored_directory_names": 18,
   "ignored_file_names": 7,
