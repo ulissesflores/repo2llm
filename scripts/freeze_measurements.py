@@ -118,8 +118,8 @@ def probe(py: str) -> dict:
     Returns
     -------
     dict
-        Booleans for the plain redirect, the unbuffered redirect, the ``.llmignore`` workaround
-        and the redirect to a file outside the scanned folder.
+        Booleans for the plain redirect, the unbuffered redirect, a pipe, the ``.llmignore``
+        workaround and the redirect to a file outside the scanned folder.
     """
     marker = "FILE: f1.txt"
     with tempfile.TemporaryDirectory() as tmp:
@@ -151,6 +151,9 @@ def probe(py: str) -> dict:
             "default_run_embeds_own_output": text.count(marker) > 1,
             "unbuffered_run_embeds_own_output": raw.count(marker) > 1,
         }
+        # Through a pipe (``| tee file``) the tool cannot know which file receives the output.
+        piped = run(py, base, subprocess.PIPE).stdout.decode("utf-8")
+        result["piped_output_file_is_printed"] = f"FILE: {OWN}" in piped
         (base / ".llmignore").write_text(f"{OWN}\n", encoding="utf-8")
         size, text = redirected(False)
         _, raw = redirected(True)

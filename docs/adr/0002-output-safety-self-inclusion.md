@@ -43,3 +43,10 @@ is within the scanned root, the tool SHALL exclude that output file from travers
 - Detect whether stdout is a TTY.
 - If redirected, attempt to resolve `sys.stdout.name` to a real path.
 - Exclude that path during ignore checks.
+
+## Update (2026-12-23)
+
+Release 0.1.8 did not exclude the file: a redirected `sys.stdout` has no usable path. The tool now compares the device and
+inode of standard output with those of each file, which excludes the file on every interpreter measured
+(`data/frozen-measurements.json`). Through a pipe (`| tee file`) the tool still cannot know the file; `.llmignore` or an
+output outside the folder is needed there.

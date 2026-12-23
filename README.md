@@ -19,22 +19,19 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** On the demo folder [`examples/demo-project`](examples/demo-project), **9 files** on disk (5,551 bytes)
-> become **5 files** in an output of 75 lines and 1,915 bytes; the other 4 are skipped by the default rules, and the data
-> file keeps **10 of its 30 lines**. The tool imports **0** third-party packages and runs on **Python 3.10 to 3.15**
-> with byte-identical output on all of them; Python 3.8 and 3.9 stop at import. Measured on 2026-12-22 by
-> `scripts/measure_demo.py` and `scripts/freeze_measurements.py`.
+> **Finding.** On the demo folder [`examples/demo-project`](examples/demo-project), **5 of the 9 files** reach the output; the default
+> rules skip the rest, and a data file keeps only its first lines. The text is therefore a selection, not a full copy of the folder.
+> Behaviour on a real repository was not measured.
 
 > [!WARNING]
-> **It is not a secret scanner, and a redirect into the scanned folder is not excluded.** A `.pem` file is printed by default, `.llmignore` itself is printed,
-> and a symbolic link to a file outside the folder is followed: list private files in `.llmignore` and read the output before you paste it. If you write the output into the folder you scan
-> (`... > context.txt`), the file appears in its own tree and in its own block, and it may also hold a copy of what had been written to it: in the probe of
-> `scripts/freeze_measurements.py` it did on Python 3.10 to 3.13 and, on 3.14 and 3.15, only with `python3 -u` (macOS, 2026-12-22); the result depends on output buffering and file sizes.
-> Write the output outside the folder, or put its file name in `.llmignore`.
+> **It is not a secret scanner.** A `.pem` file is printed by default, `.llmignore` itself is printed,
+> and a symbolic link to a file outside the folder is followed: list private files in `.llmignore` and read the output before you paste it. If you redirect the output into the folder you scan
+> (`> context.txt`), the tool leaves that file out. Release 0.1.8 does not, and through a pipe (`| tee context.txt`) no version can: there,
+> write the output outside the folder, or put its file name in `.llmignore`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="0 third-party packages imported by the tool; its 4 imports are all standard library; 3.10+ oldest Python that runs the tool; Python 3.8 and 3.9 fail at import; 5/9 files of the demo folder that reach the output; hidden files, node_modules/, coverage/ and .svg are skipped; 10/30 lines of data/events.csv that reach the output; .csv, .log, .tsv, .jsonl and .sql files keep at most 10 lines" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="0 third-party packages imported by the tool; its 4 imports are all standard library; 3.10+ oldest Python that runs the tool; Python 3.8 and 3.9 fail at import; 5/9 files of the demo folder that reach the output; default rules skip the rest; 10/30 lines of data/events.csv in the output; five data and log types keep at most 10" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 **Article:** none. `repo2llm` is software, not the companion of a study; the citable record is the Zenodo DOI under [Citation](#citation).
@@ -176,10 +173,10 @@ The output (1,915 bytes) is smaller than the folder (5,551 bytes) because the fo
 | Claimed (and tested) | Not claimed |
 |---|---|
 | The tool prints a tree and then each file, in a repeatable order; on the demo folder the output is byte-identical on Python 3.10 to 3.15 | Identical output on other operating systems or file systems (only macOS was measured), or the same order in the tree and in the contents |
-| The tool imports 0 packages outside the standard library | That it is free of defects: the 25 tests check the examples they contain, and the existing redirect test does not detect the behaviour described below |
+| The tool imports 0 packages outside the standard library | That it is free of defects: the 25 tests check the examples they contain |
 | It runs on Python 3.10 to 3.15 and fails at import on 3.8 and 3.9 (dated 2026-12-22, `data/frozen-measurements.json`) | Support for Python before 3.10 |
 | Hidden files (except `.llmignore` and its example), listed directory names and extensions are skipped; the data file keeps 10 lines | Secret detection, token counting, `.gitignore` parsing, wildcards in `.llmignore` names, uppercase or two-dot extension rules, containment of symbolic links (a link to a file outside the folder is printed), a size limit for files outside the truncated types, or a truncation notice that is correct for a short file: a `.pem` file is printed unless you list it |
-| With the output redirected into the scanned folder, the file is listed in its own tree and block; the `.llmignore` and outside-the-folder remedies were run and work | The exclusion that [ADR 0002](docs/adr/0002-output-safety-self-inclusion.md) describes: on macOS it does not happen, on any of the interpreters measured; whether the file also holds a copy of its own output depends on buffering and file sizes |
+| With the output redirected into the scanned folder, the file is left out of the tree and of the contents, on every interpreter measured ([ADR 0002](docs/adr/0002-output-safety-self-inclusion.md)) | The same through a pipe (`\| tee`), where the file is printed, or in release 0.1.8, which prints it; the `.llmignore` and outside-the-folder remedies were run and work |
 | Sizes of the demo folder and of its output | Speed, memory or output size on a real repository, or any comparison with other tools |
 
 ## Integrity
@@ -193,7 +190,7 @@ git status --short assets data       # prints nothing when the committed art and
 python3 -m pytest -q                 # 25 tests (pip install pytest)
 ```
 
-- The Python versions and the redirect probe are a dated record, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` prints a record in the same format for your machine (it needs `uv` and the interpreters; `--write` replaces the committed file).
+- The Python versions and the redirect probe are a dated record, `data/frozen-measurements.json` (macOS, arm64, 2026-12-23). `python3 scripts/freeze_measurements.py` prints a record in the same format for your machine (it needs `uv` and the interpreters; `--write` replaces the committed file).
 - The archived software record is the Zenodo DOI under [Citation](#citation).
 
 ## Layout
@@ -227,6 +224,8 @@ docs/community/                  contributing and conduct texts in four more lan
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/repo2llm)
 
 ## Citation
 

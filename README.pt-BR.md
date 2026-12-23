@@ -19,22 +19,19 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Na pasta de exemplo [`examples/demo-project`](examples/demo-project), **9 arquivos** no disco (5.551 bytes)
-> viram **5 arquivos** em uma saída de 75 linhas e 1.915 bytes; os outros 4 são pulados pelas regras padrão, e o arquivo
-> de dados mantém **10 das suas 30 linhas**. A ferramenta importa **0** pacotes de terceiros e roda no **Python 3.10 ao 3.15**,
-> com saída idêntica byte a byte em todos; as versões 3.8 e 3.9 do Python falham na importação. Medido em 2026-12-22 por
-> `scripts/measure_demo.py` e `scripts/freeze_measurements.py`.
+> **Achado.** Na pasta de exemplo [`examples/demo-project`](examples/demo-project), **5 dos 9 arquivos** chegam à saída; as regras
+> padrão pulam os demais, e um arquivo de dados mantém só as primeiras linhas. O texto é, portanto, uma seleção, não uma cópia integral da pasta.
+> O comportamento em um repositório real não foi medido.
 
 > [!WARNING]
-> **Não é um detector de segredos, e o redirecionamento para dentro da pasta varrida não é excluído.** Um arquivo `.pem` é impresso por padrão, o próprio `.llmignore` é impresso
-> e um link simbólico para um arquivo fora da pasta é seguido: liste os arquivos privados no `.llmignore` e leia a saída antes de colá-la em qualquer lugar. Se você grava a saída na pasta que varre
-> (`... > context.txt`), o arquivo aparece na própria árvore e no próprio bloco, e pode guardar também uma cópia do que já foi gravado nele: no teste de
-> `scripts/freeze_measurements.py` guardou no Python 3.10 ao 3.13 e, no 3.14 e no 3.15, só com `python3 -u` (macOS, 2026-12-22); o resultado depende do buffer de saída e do tamanho dos arquivos.
-> Grave a saída fora da pasta, ou ponha o nome do arquivo no `.llmignore`.
+> **Não é um detector de segredos.** Um arquivo `.pem` é impresso por padrão, o próprio `.llmignore` é impresso
+> e um link simbólico para um arquivo fora da pasta é seguido: liste os arquivos privados no `.llmignore` e leia a saída antes de colá-la em qualquer lugar. Se você redireciona a saída para a pasta que varre
+> (`> context.txt`), a ferramenta deixa esse arquivo de fora. A versão 0.1.8 não deixa, e por um pipe (`| tee context.txt`) nenhuma versão consegue: nesse caso,
+> grave a saída fora da pasta, ou ponha o nome do arquivo no `.llmignore`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="0 pacotes de terceiros importados pela ferramenta; os 4 imports são todos da biblioteca padrão; 3.10+ versão mais antiga do Python que roda a ferramenta; as versões 3.8 e 3.9 falham na importação; 5/9 arquivos da pasta de exemplo que chegam à saída; ocultos, node_modules/, coverage/ e .svg são pulados; 10/30 linhas de data/events.csv que chegam à saída; arquivos .csv, .log, .tsv, .jsonl e .sql mantêm no máximo 10 linhas" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="0 pacotes de terceiros; os 4 imports são da biblioteca padrão; 3.10+ versão mínima do Python; as versões 3.8 e 3.9 falham na importação; 5/9 arquivos do exemplo que chegam à saída; as regras padrão pulam os demais; 10/30 linhas de data/events.csv na saída; cinco tipos de dado e log mantêm no máximo 10" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 **Artigo:** nenhum. O `repo2llm` é software, não o companheiro de um estudo; o registro citável é o DOI do Zenodo, em [Como citar](#como-citar).
@@ -176,10 +173,10 @@ A saída (1.915 bytes) é menor que a pasta (5.551 bytes) porque deixa de fora o
 | Afirmado (e testado) | Não afirmado |
 |---|---|
 | A ferramenta imprime uma árvore e, depois, cada arquivo, em ordem reproduzível; na pasta de exemplo a saída é idêntica byte a byte no Python 3.10 ao 3.15 | Saída idêntica em outros sistemas operacionais ou sistemas de arquivos (só o macOS foi medido), ou a mesma ordem na árvore e no conteúdo |
-| A ferramenta importa 0 pacotes fora da biblioteca padrão | Que não tenha defeitos: os 25 testes conferem os exemplos que contêm, e o teste de redirecionamento existente não detecta o comportamento descrito abaixo |
+| A ferramenta importa 0 pacotes fora da biblioteca padrão | Que não tenha defeitos: os 25 testes conferem os exemplos que contêm |
 | Roda no Python 3.10 ao 3.15 e falha na importação nas versões 3.8 e 3.9 (datado de 2026-12-22, `data/frozen-measurements.json`) | Suporte a Python anterior ao 3.10 |
 | Arquivos ocultos (exceto `.llmignore` e o exemplo dele), nomes de pasta e extensões da lista são pulados; o arquivo de dados mantém 10 linhas | Detecção de segredos, contagem de tokens, leitura de `.gitignore`, curingas em nomes do `.llmignore`, regras de extensão com maiúsculas ou mais de um ponto, restrição dos links simbólicos à pasta (um link para arquivo fora da pasta é impresso), limite de tamanho para arquivos fora dos tipos cortados, ou um aviso de corte correto para arquivo curto: um arquivo `.pem` é impresso se você não o listar |
-| Com a saída redirecionada para dentro da pasta varrida, o arquivo aparece na própria árvore e no próprio bloco; as duas soluções do `.llmignore` e da saída fora da pasta foram executadas e funcionam | A exclusão que o [ADR 0002](docs/adr/0002-output-safety-self-inclusion.md) descreve: no macOS ela não acontece, em nenhum dos interpretadores testados; se o arquivo guarda também uma cópia da própria saída depende do buffer e do tamanho dos arquivos |
+| Com a saída redirecionada para dentro da pasta varrida, o arquivo fica fora da árvore e do conteúdo, em todos os interpretadores testados ([ADR 0002](docs/adr/0002-output-safety-self-inclusion.md)) | O mesmo por um pipe (`\| tee`), em que o arquivo é impresso, ou na versão 0.1.8, que o imprime; as duas soluções do `.llmignore` e da saída fora da pasta foram executadas e funcionam |
 | Tamanhos da pasta de exemplo e da sua saída | Velocidade, memória ou tamanho da saída num repositório real, ou qualquer comparação com outras ferramentas |
 
 ## Integridade
@@ -193,7 +190,7 @@ git status --short assets data       # não imprime nada quando a arte e os dado
 python3 -m pytest -q                 # 25 testes (pip install pytest)
 ```
 
-- As versões do Python e o teste de redirecionamento são um registro datado, `data/frozen-measurements.json` (macOS, arm64, 2026-12-22). `python3 scripts/freeze_measurements.py` imprime um registro no mesmo formato para a sua máquina (precisa do `uv` e dos interpretadores; `--write` substitui o arquivo versionado).
+- As versões do Python e o teste de redirecionamento são um registro datado, `data/frozen-measurements.json` (macOS, arm64, 2026-12-23). `python3 scripts/freeze_measurements.py` imprime um registro no mesmo formato para a sua máquina (precisa do `uv` e dos interpretadores; `--write` substitui o arquivo versionado).
 - O registro de software arquivado é o DOI do Zenodo, em [Como citar](#como-citar).
 
 ## Estrutura
@@ -227,6 +224,8 @@ docs/community/                  textos de contribuição e de conduta em mais q
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página do projeto](https://ulissesflores.com/repositorios/repo2llm)
 
 ## Como citar
 

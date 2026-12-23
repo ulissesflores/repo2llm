@@ -18,13 +18,14 @@
       "python": "3.10",
       "runs": true,
       "self_inclusion": {
-        "default_run_embeds_own_output": true,
-        "has_own_file_block": true,
-        "listed_in_tree": true,
+        "default_run_embeds_own_output": false,
+        "has_own_file_block": false,
+        "listed_in_tree": false,
         "llmignore_workaround_excludes_it": true,
         "output_outside_the_folder_has_one_copy": true,
+        "piped_output_file_is_printed": true,
         "size_stable_over_three_runs": true,
-        "unbuffered_run_embeds_own_output": true
+        "unbuffered_run_embeds_own_output": false
       }
     },
     {
@@ -33,13 +34,14 @@
       "python": "3.11",
       "runs": true,
       "self_inclusion": {
-        "default_run_embeds_own_output": true,
-        "has_own_file_block": true,
-        "listed_in_tree": true,
+        "default_run_embeds_own_output": false,
+        "has_own_file_block": false,
+        "listed_in_tree": false,
         "llmignore_workaround_excludes_it": true,
         "output_outside_the_folder_has_one_copy": true,
+        "piped_output_file_is_printed": true,
         "size_stable_over_three_runs": true,
-        "unbuffered_run_embeds_own_output": true
+        "unbuffered_run_embeds_own_output": false
       }
     },
     {
@@ -48,13 +50,14 @@
       "python": "3.12",
       "runs": true,
       "self_inclusion": {
-        "default_run_embeds_own_output": true,
-        "has_own_file_block": true,
-        "listed_in_tree": true,
+        "default_run_embeds_own_output": false,
+        "has_own_file_block": false,
+        "listed_in_tree": false,
         "llmignore_workaround_excludes_it": true,
         "output_outside_the_folder_has_one_copy": true,
+        "piped_output_file_is_printed": true,
         "size_stable_over_three_runs": true,
-        "unbuffered_run_embeds_own_output": true
+        "unbuffered_run_embeds_own_output": false
       }
     },
     {
@@ -63,13 +66,14 @@
       "python": "3.13",
       "runs": true,
       "self_inclusion": {
-        "default_run_embeds_own_output": true,
-        "has_own_file_block": true,
-        "listed_in_tree": true,
+        "default_run_embeds_own_output": false,
+        "has_own_file_block": false,
+        "listed_in_tree": false,
         "llmignore_workaround_excludes_it": true,
         "output_outside_the_folder_has_one_copy": true,
+        "piped_output_file_is_printed": true,
         "size_stable_over_three_runs": true,
-        "unbuffered_run_embeds_own_output": true
+        "unbuffered_run_embeds_own_output": false
       }
     },
     {
@@ -79,12 +83,13 @@
       "runs": true,
       "self_inclusion": {
         "default_run_embeds_own_output": false,
-        "has_own_file_block": true,
-        "listed_in_tree": true,
+        "has_own_file_block": false,
+        "listed_in_tree": false,
         "llmignore_workaround_excludes_it": true,
         "output_outside_the_folder_has_one_copy": true,
+        "piped_output_file_is_printed": true,
         "size_stable_over_three_runs": true,
-        "unbuffered_run_embeds_own_output": true
+        "unbuffered_run_embeds_own_output": false
       }
     },
     {
@@ -94,17 +99,18 @@
       "runs": true,
       "self_inclusion": {
         "default_run_embeds_own_output": false,
-        "has_own_file_block": true,
-        "listed_in_tree": true,
+        "has_own_file_block": false,
+        "listed_in_tree": false,
         "llmignore_workaround_excludes_it": true,
         "output_outside_the_folder_has_one_copy": true,
+        "piped_output_file_is_printed": true,
         "size_stable_over_three_runs": true,
-        "unbuffered_run_embeds_own_output": true
+        "unbuffered_run_embeds_own_output": false
       }
     }
   ],
   "machine": "arm64",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "not_installed": [],
   "system": "Darwin"
 }

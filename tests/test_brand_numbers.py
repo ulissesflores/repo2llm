@@ -89,6 +89,7 @@ def _normalise(token: str) -> str:
 def _profile(text: str) -> tuple[Counter, Counter, Counter]:
     """Numbers, link targets and structure of a README, comparable across languages."""
     text = text.replace("\u200e", "").replace("\u200f", "")
+    text = re.sub(r"(ulissesflores\.com)/(?:en|es|it|he)/", r"\1/", text)
     no_link = TARGET.sub(" ", text)
     no_link = re.sub(r"https?://\S+", " ", no_link)
     no_link = re.sub(r"`[^`]*`", " ", no_link)
@@ -172,16 +173,18 @@ class TestMeasurements(unittest.TestCase):
         self.assertEqual(len(runs), 6)
         for run in runs:
             probe = run["self_inclusion"]
-            self.assertTrue(probe["listed_in_tree"] and probe["has_own_file_block"])
+            self.assertFalse(probe["listed_in_tree"] or probe["has_own_file_block"])
+            self.assertFalse(probe["default_run_embeds_own_output"])
+            self.assertFalse(probe["unbuffered_run_embeds_own_output"])
             self.assertTrue(probe["size_stable_over_three_runs"])
-            self.assertTrue(probe["unbuffered_run_embeds_own_output"])
+            self.assertTrue(probe["piped_output_file_is_printed"])
             self.assertTrue(probe["llmignore_workaround_excludes_it"])
             self.assertTrue(probe["output_outside_the_folder_has_one_copy"])
-        embeds = [r["python"] for r in runs if r["self_inclusion"]["default_run_embeds_own_output"]]
-        self.assertEqual(embeds, [r["python"] for r in runs][: len(embeds)])
         f = mb.measure()
-        self.assertEqual(f["self_inclusion_default_embeds"], [embeds[0], embeds[-1]])
-        self.assertEqual(f["self_inclusion_unbuffered_only"], ["3.14", "3.15"])
+        self.assertTrue(f["redirected_file_excluded"])
+        self.assertFalse(f["piped_file_excluded"])
+        for name in LANGS.values():
+            self.assertIn("| tee", _read(name), name)
 
     def test_rule_probes(self) -> None:
         probes = json.loads((DATA / "demo-measurements.json").read_text(encoding="utf-8"))[
@@ -251,8 +254,6 @@ class TestReadmes(unittest.TestCase):
                 f"python-{f['min_python']}%2B",
                 f"-{f['tests']}_passing-",
                 f["measured_on"],
-                f["self_inclusion_default_embeds"][1],
-                f["self_inclusion_unbuffered_only"][0],
             ):
                 self.assertIn(token, text, f"{name} lacks {token}")
 
